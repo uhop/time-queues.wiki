@@ -2,7 +2,7 @@
 
 The `sample()` function is a utility that allows for the execution of a given function (`fn`) after a specified delay (`ms`). It ensures that the function is only called once during a specified time interval, regardless of how many times it is triggered. This is particularly useful for scenarios like throttling events.
 
-The function retains the last arguments passed to it within the specified time interval and calls the function with those arguments at the end of the interval. It is similar to `audit()`, but instead of starting a timer on the first call, it runs intervals constantly. If no calls were made during the interval, the function is not called.
+The function retains the last arguments passed to it within the specified time interval and calls the function with those arguments at the end of the interval. It is similar to [audit()](./audit()), but instead of starting a timer on the first call, it runs intervals constantly. If no calls were made during the interval, the function is not called.
 
 # Key Features
 

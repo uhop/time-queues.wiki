@@ -4,7 +4,7 @@ The `throttle()` function is a utility designed to limit the rate at which a spe
 
 When the throttled function is called, it starts a timer and calls the function. If the throttled function is called again before the timer expires, the call is ignored.
 
-It is similar to `audit()`, but instead of waiting for the specified delay before executing with the last arguments, it executes the function on the first call and ignores subsequent calls.
+It is similar to [audit()](./audit()), but instead of waiting for the specified delay before executing with the last arguments, it executes the function on the first call and ignores subsequent calls.
 
 # Key Features
 

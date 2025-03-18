@@ -4,7 +4,7 @@ The `audit()` function is a utility designed to limit the rate at which a specif
 
 When the audited function is called, it starts a timer and arguments are stored. If the audited function is called again before the timer expires, new arguments replace the previous ones. Only after the timer expires will the function be executed with the last arguments passed to it.
 
-It is similar to `throttle()`, but instead of executing the function on the first call and ignoring subsequent calls, it waits for the specified delay before executing with the last arguments.
+It is similar to [throttle()](./throttle()), but instead of executing the function on the first call and ignoring subsequent calls, it waits for the specified delay before executing with the last arguments.
 
 # Key Features
 
