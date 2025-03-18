@@ -1,0 +1,48 @@
+# Description
+
+The `throttle()` function is a utility designed to limit the rate at which a specified function can be invoked. It helps in scenarios where excessive calls to a function may lead to performance issues or unintended behavior.
+
+When the throttled function is called, it starts a timer and calls the function. If the throttled function is called again before the timer expires, the call is ignored.
+
+It is similar to `audit()`, but instead of waiting for the specified delay before executing with the last arguments, it executes the function on the first call and ignores subsequent calls.
+
+# Key Features
+
+- **Rate Limiting**: Ensures that a function is executed only once within a specified time interval.
+- **Flexible Parameters**: Accepts any function and a delay in milliseconds.
+
+# Technical Specifications
+
+```js
+const throttledFn = throttle(fn, ms);
+
+throttledFn(1, 2, 3);
+```
+
+- **TypeScript Support**: Includes TypeScript self-types for better integration with TypeScript projects.
+- **Parameters**:
+  - `fn`: The function to be rate-limited.
+  - `ms`: The time interval (in milliseconds) within which subsequent calls to the function will be ignored.
+- **Return Value**: Returns a new function that can be called with any arguments.
+
+# Usage Instructions
+
+```js
+import throttle from 'time-queues/throttle.js';
+
+// Example function to be throttled
+const log = message => console.log(message);
+
+// Create a rate-limited version of the log function
+const throttledLog = throttle(log, 2000);
+
+// Usage
+throttledLog("First call");  // Executes
+throttledLog("Second call"); // Ignored
+setTimeout(() => throttledLog("Third call"), 1000);  // Ignored
+setTimeout(() => throttledLog("Fourth call"), 3000); // Executes
+```
+
+# Troubleshooting
+
+* **Function Not Executing**: Ensure that the delay (ms) is set correctly and that the function is not being called too frequently.
