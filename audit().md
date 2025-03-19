@@ -4,27 +4,25 @@ The `audit()` function is a utility designed to limit the rate at which a specif
 
 When the audited function is called, it starts a timer and arguments are stored. If the audited function is called again before the timer expires, new arguments replace the previous ones. Only after the timer expires will the function be executed with the last arguments passed to it.
 
-It is similar to [throttle()](./throttle()), but instead of executing the function on the first call and ignoring subsequent calls, it waits for the specified delay before executing with the last arguments.
+It is similar to [throttle()](<./throttle()>), but instead of executing the function on the first call and ignoring subsequent calls, it waits for the specified delay before executing with the last arguments.
 
-# Key Features
+## Key features
 
 - **Rate Limiting**: Ensures that a function is executed only once within a specified time interval.
 - **Flexible Parameters**: Accepts any function and a delay in milliseconds.
 - **Closure Support**: Maintains the last arguments passed to the function for invocation after the delay.
 
-# Technical Specifications
+## Technical specifications
 
 ```js
 const auditedFn = audit(fn, ms);
-
-auditedFn(1, 2, 3);
 ```
 
-- **TypeScript Support**: Includes TypeScript self-types for better integration with TypeScript projects.
 - **Parameters**:
-  - `fn`: The function to be rate-limited.
+  - `fn`: The function to be rate-limited. It can have any number of arguments. Its return value will be ignored.
   - `ms`: The time interval (in milliseconds) within which subsequent calls to the function will be ignored.
 - **Return Value**: Returns a new function that can be called with any arguments.
+- **TypeScript Support**: Includes TypeScript self-types for better integration with TypeScript projects.
 
 # Usage Instructions
 
@@ -38,13 +36,13 @@ const log = message => console.log(message);
 const auditedLog = audit(log, 2000);
 
 // Usage
-auditedLog("First call");  // Ignored, but starts the timer
-auditedLog("Second call"); // Ignored
-setTimeout(() => auditedLog("Third call"), 1000);  // Executes after 2000ms
-setTimeout(() => auditedLog("Fourth call"), 3000); // Executes after 2000ms
+auditedLog('First call'); // Ignored, but starts the timer
+auditedLog('Second call'); // Ignored
+setTimeout(() => auditedLog('Third call'), 1000); // Executes after 2000ms
+setTimeout(() => auditedLog('Fourth call'), 3000); // Executes after 2000ms
 ```
 
 # Troubleshooting
 
-* **Function Not Executing**: Ensure that the delay (ms) is set correctly and that the function is not being called too frequently.
-* **Arguments Not Passed**: The last arguments are retained and passed after the delay; ensure that the function being audited can handle the arguments properly and passed values are not modified.
+- **Function Not Executing**: Ensure that the delay (ms) is set correctly and that the function is not being called too frequently.
+- **Arguments Not Passed**: The last arguments are retained and passed after the delay; ensure that the function being audited can handle the arguments properly and passed values are not modified.

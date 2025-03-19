@@ -1,14 +1,14 @@
 # Description
 
-The `sleep` function creates a delay for a specified amount of time. It can accept either a number of milliseconds or a `Date` object, in which case it calculates the time remaining until that date.
+The `sleep()` function creates a delay for a specified amount of time. It can accept either a number of milliseconds or a `Date` object, in which case it calculates the time remaining until that date.
 
-# Key Features
+## Key features
 
 - Accepts both milliseconds and `Date` objects as input.
 - Returns a promise that resolves after the specified duration.
 - Ensures non-negative delay times.
 
-# Technical Specifications
+## Technical specifications
 
 ```js
 await sleep(ms);
@@ -19,7 +19,7 @@ await sleep(ms);
 
 # Usage Instructions
 
-To use the `sleep` function, simply call it with the desired duration:
+To use the `sleep()` function, simply call it with the desired duration:
 
 ```js
 import sleep from 'time-queues/sleep.js';
@@ -34,5 +34,5 @@ await sleep(date);
 
 # Troubleshooting
 
-* **Invalid Input**: Ensure that the input is a valid number of milliseconds or a `Date` object.
-* **Promise Resolution**: The function returns a promise that resolves after the specified duration. Ensure that you are using `await` when calling the function.
+- **Invalid Input**: Ensure that the input is a valid number of milliseconds or a `Date` object.
+- **Promise Resolution**: The function returns a promise that resolves after the specified duration. Ensure that you are using `await` when calling the function.
