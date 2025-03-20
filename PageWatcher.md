@@ -58,11 +58,11 @@ const stateHandler = watchStates(queue, resumeStatesList);
 
 A page state can be one of the following strings:
 
-* `active` &mdash; the page is a current window, it is visible and the user can interact with it.
-* `passive` &mdash; the page is not a current window, it is visible, but the user cannot interact with it.
-* `hidden` &mdash; the page is not visible.
-* `frozen` &mdash; the page is suspended, no timers nor fetch callbacks can be executed.
-* `terminated` &mdash; the page is terminated, no new tasks can be started.
+- `active` &mdash; the page is a current window, it is visible and the user can interact with it.
+- `passive` &mdash; the page is not a current window, it is visible, but the user cannot interact with it.
+- `hidden` &mdash; the page is not visible.
+- `frozen` &mdash; the page is suspended, no timers nor fetch callbacks can be executed.
+- `terminated` &mdash; the page is terminated, no new tasks can be started.
 
 ## Additional exports
 

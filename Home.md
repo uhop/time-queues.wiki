@@ -75,18 +75,18 @@ For more information, see the documentation for each component in this wiki.
 
 Internally it uses `list-toolkit` and leverages the following browser APIs:
 
-* [requestIdleCallback()](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestIdleCallback)
-* [requestAnimationFrame()](https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame)
-* [queueMicrotask()](https://developer.mozilla.org/en-US/docs/Web/API/queueMicrotask)
-* [setTimeout()](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/setTimeout)
-* Various events and properties.
+- [requestIdleCallback()](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestIdleCallback)
+- [requestAnimationFrame()](https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame)
+- [queueMicrotask()](https://developer.mozilla.org/en-US/docs/Web/API/queueMicrotask)
+- [setTimeout()](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/setTimeout)
+- Various events and properties.
 
 There are many articles on the subject that detail how to leverage the APIs writing efficient applications.
 Some of them are:
 
-* [Background Tasks API](https://developer.mozilla.org/en-US/docs/Web/API/Background_Tasks_API)
-* [Page Visibility API](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API)
-* [Page Lifecycle API](https://developer.chrome.com/docs/web-platform/page-lifecycle-api)
+- [Background Tasks API](https://developer.mozilla.org/en-US/docs/Web/API/Background_Tasks_API)
+- [Page Visibility API](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API)
+- [Page Lifecycle API](https://developer.chrome.com/docs/web-platform/page-lifecycle-api)
 
 This package eliminates the need to write code that you'll write anyway following best practices.
 
