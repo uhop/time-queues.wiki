@@ -1,6 +1,6 @@
 # Description
 
-*Since version 1.2.0.*
+_Since version 1.2.0._
 
 `Counter` is a utility class for tracking a numeric value, typically used to monitor the number of pending tasks or outstanding operations. It provides mechanisms to increment, decrement, or set the counter directly, and enables asynchronous waiting until the counter reaches zero or any custom condition. This makes it suitable for coordination in concurrent or asynchronous workflows.
 
