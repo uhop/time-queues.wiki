@@ -34,6 +34,7 @@ This wiki contains detailed documentation for all components of the `time-queues
 - [Scheduler](./Scheduler): Time-based task scheduling
 - [Retainer](./Retainer): Manage resource lifecycle
 - [Throttler](./Throttler): Control execution rate based on keys
+- [Counter](./Counter): Track the number of pending tasks asynchronously
 
 ### Browser-Specific Components
 
