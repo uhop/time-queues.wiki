@@ -9,6 +9,8 @@ The `defer` function is a utility that allows you to execute a given function af
 
 ## Technical specifications
 
+`defer` is available as a named and default export.
+
 ```js
 defer(fn);
 ```

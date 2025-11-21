@@ -12,6 +12,8 @@ Usually `PageWatcher` is used to respond to page visibility changes and optimize
 
 ## Technical specifications
 
+`PageWatcher` is available as a named and default export.
+
 ```js
 const watcher = new PageWatcher(started);
 
@@ -23,9 +25,9 @@ void pageWatcher;
 const stateHandler = watchStates(queue, resumeStatesList);
 ```
 
-- **Parameters**:
-  - `started`: A boolean indicating whether the watcher should start in an unpaused state. Default is `false`.
-- **Return Value**: Returns an instance of the `PageWatcher` class.
+### Constructor parameters
+
+- `started`: A boolean indicating whether the watcher should start in an unpaused state. Default is `false`.
 
 ### Instance properties
 
@@ -41,9 +43,13 @@ const stateHandler = watchStates(queue, resumeStatesList);
 
 - `pause()`: Pauses the queue and removes event listeners for page lifecycle events. Returns the queue instance.
 - `resume()`: Resumes the queue and adds event listeners for page lifecycle events. Returns the queue instance.
-- `enqueue(fn, initialize)`: Adds a new task to the queue. If `initialize` is true, the function will be executed immediately with the current state. Returns the task instance.
+- `enqueue(fn, initialize)`: Adds a new task to the queue. Returns the task instance.
+  - If `initialize` is true, the function will be executed immediately with the current state. Default is `false`.
 - `dequeue(task)`: Removes a specified task from the queue. Returns the queue instance.
+  - `task.cancel()` is called when the task is removed from the queue.
+- `schedule()`: Always throws an error. Added to prevent accidental usage.
 - `clear()`: Clears all tasks from the queue. Returns the queue instance.
+  - `task.cancel()` is called for all tasks in the queue.
 
 `fn` is a function that will be executed when the page state changes:
 

@@ -12,6 +12,8 @@ Usually `IdleQueue` is used for non-urgent background tasks that can be deferred
 
 ## Technical specifications
 
+`IdleQueue` is available as a named and default export.
+
 ```js
 const queue = new IdleQueue(paused, timeoutBatchInMs, options);
 
@@ -25,11 +27,11 @@ const task = defer(fn);
 // const task = idleQueue.enqueue(fn);
 ```
 
-- **Parameters**:
-  - `paused`: A boolean indicating whether the queue should start in a paused state. Default is `false`.
-  - `timeoutBatchInMs`: An optional number specifying the maximum time (in milliseconds) to spend executing tasks when the browser is busy and the idle callback times out. If undefined, all tasks are run in a single batch.
-  - `options`: An optional object containing options for `requestIdleCallback()`, such as a timeout.
-- **Return Value**: Returns an instance of the `IdleQueue` class.
+### Constructor parameters
+
+- `paused`: A boolean indicating whether the queue should start in a paused state. Default is `false`.
+- `timeoutBatchInMs`: An optional number specifying the maximum time (in milliseconds) to spend executing tasks when the browser is busy and the idle callback times out. If undefined, all tasks are run in a single batch.
+- `options`: An optional object containing options for `requestIdleCallback()`, such as a timeout.
 
 ### Instance properties
 
@@ -48,16 +50,20 @@ const task = defer(fn);
 - `resume()`: Resumes the queue, allowing tasks to be executed again. If the queue is not empty, it calls the `startQueue` method to begin execution. Returns the queue instance.
 - `enqueue(fn)`: Adds a new task to the queue. Returns the task instance.
 - `dequeue(task)`: Removes a specified task from the queue. Returns the queue instance.
+  - `task.cancel()` is called when the task is removed from the queue.
+- `schedule(fn)`: Similar to `enqueue()`, but returns a task instance with a non-`null` `promise` property that resolves when the task is executed.
+  - When the task is executed, the promise is resolved with the return value of `fn()`, or rejected with the error thrown by `fn()`, if any.
 - `clear()`: Clears all tasks from the queue. Returns the queue instance.
+  - `task.cancel()` is called for all tasks in the queue.
 - `startQueue()`: Starts the queue by calling `requestIdleCallback()` and returns a function that cancels the idle callback.
 
 `fn` is a function that will be executed when the task is scheduled:
 
-- It will be called with the following arguments:
+- It will be called with an object containing the following properties:
   - `deadline`: An `IdleDeadline` object provided by `requestIdleCallback()`.
   - `task`: The `MicroTask` instance representing the current task.
   - `queue`: The `IdleQueue` instance.
-- Its return value will be ignored.
+- Its return value will be ignored by `enqueue()`, but it can be used by `schedule()` to resolve the task's promise.
 
 `task` is an instance of the `MicroTask` class. It is created by the `enqueue()` method when a new task is added to the queue.
 
@@ -78,7 +84,7 @@ defer(() => console.log('This task will run during browser idle time'));
 
 // Or create your own queue with custom settings
 const customQueue = new IdleQueue(false, 50, {timeout: 2000});
-customQueue.enqueue((deadline, task, queue) => {
+customQueue.enqueue(({deadline, task, queue}) => {
   console.log('Custom queue task with remaining time:', deadline.timeRemaining());
 });
 

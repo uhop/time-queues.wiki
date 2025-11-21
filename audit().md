@@ -14,6 +14,8 @@ It is similar to [throttle()](<./throttle()>), but instead of executing the func
 
 ## Technical specifications
 
+`audit` is available as a named and default export.
+
 ```js
 const auditedFn = audit(fn, ms);
 ```

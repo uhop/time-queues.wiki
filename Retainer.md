@@ -11,6 +11,8 @@
 
 ## Technical specifications
 
+`Retainer` is available as a named and default export.
+
 ```js
 const retainer = new Retainer({
   create: async () => {
@@ -23,12 +25,12 @@ const retainer = new Retainer({
 });
 ```
 
-- **Parameters**:
-  - `options`: An object containing the following properties:
-    - `create`: A function that returns a Promise resolving to the created resource.
-    - `destroy`: A function that takes the resource and returns a Promise that resolves when the resource is destroyed.
-    - `retentionPeriod`: The time in milliseconds to retain the resource after the last reference is released. Default is 1000ms (1 second).
-- **Return Value**: Returns an instance of the `Retainer` class.
+### Constructor parameters
+
+- `options`: An object containing the following properties:
+  - `create`: A function that returns a Promise resolving to the created resource.
+  - `destroy`: A function that takes the resource and returns a Promise that resolves when the resource is destroyed.
+  - `retentionPeriod`: The time in milliseconds to retain the resource after the last reference is released. Default is 1000ms (1 second).
 
 ### Instance properties
 

@@ -13,6 +13,8 @@ It is similar to [audit()](<./audit()>), but instead of waiting for the specifie
 
 ## Technical specifications
 
+`throttle` is available as a named and default export.
+
 ```js
 const throttledFn = throttle(fn, ms);
 ```

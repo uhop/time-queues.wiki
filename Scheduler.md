@@ -14,6 +14,8 @@ Usually `Scheduler` is used for time-based operations such as delayed execution,
 
 ## Technical specifications
 
+`Scheduler` is available as a named export.
+
 ```js
 const scheduler = new Scheduler(paused, tolerance);
 
@@ -28,10 +30,10 @@ const repeatingFn = repeat(fn, delay);
 void Task;
 ```
 
-- **Parameters**:
-  - `paused`: A boolean indicating whether the scheduler should start in a paused state.
-  - `tolerance`: An optional number specifying the tolerance in milliseconds for comparing task execution times. Default is 4ms.
-- **Return Value**: Returns an instance of the `Scheduler` class.
+### Constructor parameters
+
+- `paused`: A boolean indicating whether the scheduler should start in a paused state.
+- `tolerance`: An optional number specifying the tolerance in milliseconds for comparing task execution times. Default is 4ms.
 
 ### Instance properties
 
@@ -50,16 +52,19 @@ void Task;
 - `resume()`: Resumes the scheduler, allowing tasks to be executed. Returns the scheduler instance.
 - `enqueue(fn, delay)`: Adds a new task to be executed after the specified delay or at the specified time. Returns the task instance.
 - `dequeue(task)`: Removes a task from the scheduler. Returns the scheduler instance.
-- `schedule(delay)`: Creates a promise that resolves after the specified delay. Returns a promise that resolves to an object containing the task and scheduler.
+  - `task.cancel()` is called when the task is removed from the scheduler.
+- `schedule(fn, delay)`: Adds a new task to be executed after the specified delay or at the specified time. Returns the task instance with a non-`null` `promise` property that resolves when the task is executed.
+  - When the task is executed, the promise is resolved with the return value of `fn()`, or rejected with the error thrown by `fn()`, if any.
 - `clear()`: Clears all tasks from the scheduler. Returns the scheduler instance.
+  - `task.cancel()` is called for all tasks in the scheduler.
 - `startQueue()`: Internal method that starts the timer for the next task.
 
 `fn` is a function that will be executed when the task is scheduled:
 
-- It will be called with the following arguments:
+- It will be called with an object containing the following properties:
   - `task`: The `Task` instance representing the current task.
   - `scheduler`: The `Scheduler` instance.
-- Its return value will be ignored.
+- Its return value will be ignored by `enqueue()`, but it can be used by `schedule()` to resolve the task's promise.
 
 `delay` can be either:
 
@@ -70,8 +75,11 @@ void Task;
 
 ## Additional exports
 
-- `Task`: A class that extends `MicroTask` and adds time-related properties.
+- `Task`: A class that extends `MicroTask` and adds time-related properties:
+  - `delay`: The delay in milliseconds before the task is executed.
+  - `time`: The time in milliseconds (Unix timestamp) when the task is scheduled to run.
 - `scheduler`: A global instance of `Scheduler`.
+  - It is available as the default export.
 - `repeat(fn, delay)`: A function that creates a repeatable task by scheduling `fn` to run every `delay` milliseconds. Returns a function that can be passed to `enqueue()`.
 
 ## Usage instructions

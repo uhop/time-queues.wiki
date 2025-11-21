@@ -10,6 +10,8 @@ The `whenLoaded()` function is a utility that allows you to execute a callback f
 
 ## Technical specifications
 
+`whenLoaded` is available as a named and default export.
+
 ```js
 whenLoaded(fn);
 ```

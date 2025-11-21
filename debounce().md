@@ -10,6 +10,8 @@ The `debounce()` function is a utility that ensures a function is not called too
 
 ## Technical specifications
 
+`debounce()` is available as a named and default export.
+
 ```js
 const debouncedFn = debounce(fn, ms);
 ```

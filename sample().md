@@ -11,6 +11,8 @@ The function retains the last arguments passed to it within the specified time i
 
 ## Technical specifications
 
+`sample()` is available as a named and default export.
+
 ```js
 const sampledFn = sample(fn, ms);
 ```

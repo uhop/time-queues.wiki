@@ -12,6 +12,8 @@ The `whenDomLoaded()` function is a utility that allows you to execute a callbac
 
 ## Technical specifications
 
+`whenDomLoaded` is available as a named and default export.
+
 ```js
 whenDomLoaded(fn);
 ```

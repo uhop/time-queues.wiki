@@ -10,6 +10,8 @@ The `sleep()` function creates a delay for a specified amount of time. It can ac
 
 ## Technical specifications
 
+`sleep` is available as a named and default export.
+
 ```js
 await sleep(ms);
 ```

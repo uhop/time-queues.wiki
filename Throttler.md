@@ -13,6 +13,8 @@ Usually `Throttler` is used to control the frequency of API calls, database oper
 
 ## Technical specifications
 
+`Throttler` is available as a named and default export.
+
 ```js
 const throttler = new Throttler({
   throttleTimeout: 1000,
@@ -21,12 +23,12 @@ const throttler = new Throttler({
 });
 ```
 
-- **Parameters**:
-  - `options`: An optional object containing the following properties:
-    - `throttleTimeout`: The minimum time in milliseconds between operations with the same key. Default is 1000ms (1 second).
-    - `neverSeenTimeout`: The delay in milliseconds for keys that have never been seen before. Default is 0ms (no delay for first-time keys).
-    - `vacuumPeriod`: The interval in milliseconds at which expired keys are removed from memory. Default is `throttleTimeout * 3`.
-- **Return Value**: Returns an instance of the `Throttler` class.
+### Constructor parameters
+
+- `options`: An optional object containing the following properties:
+  - `throttleTimeout`: The minimum time in milliseconds between operations with the same key. Default is 1000ms (1 second).
+  - `neverSeenTimeout`: The delay in milliseconds for keys that have never been seen before. Default is 0ms (no delay for first-time keys).
+  - `vacuumPeriod`: The interval in milliseconds at which expired keys are removed from memory. Default is `throttleTimeout * 3`.
 
 ### Instance properties
 

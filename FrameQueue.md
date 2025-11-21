@@ -12,6 +12,8 @@ Usually `FrameQueue` is used for animation-related tasks or operations that need
 
 ## Technical specifications
 
+`FrameQueue` is available as a named and default export.
+
 ```js
 const queue = new FrameQueue(paused, batchInMs);
 
@@ -20,10 +22,10 @@ const queue = new FrameQueue(paused, batchInMs);
 void frameQueue;
 ```
 
-- **Parameters**:
-  - `paused`: A boolean indicating whether the queue should start in a paused state. Default is `false`.
-  - `batchInMs`: An optional number specifying the maximum time (in milliseconds) to spend executing tasks in a single animation frame. If undefined, all tasks are run in a single batch.
-- **Return Value**: Returns an instance of the `FrameQueue` class.
+### Constructor parameters
+
+- `paused`: A boolean indicating whether the queue should start in a paused state. Default is `false`.
+- `batchInMs`: An optional number specifying the maximum time (in milliseconds) to spend executing tasks in a single animation frame. If undefined, all tasks are run in a single batch.
 
 ### Instance properties
 
@@ -41,16 +43,20 @@ void frameQueue;
 - `resume()`: Resumes the queue, allowing tasks to be executed again. If the queue is not empty, it calls the `startQueue` method to begin execution. Returns the queue instance.
 - `enqueue(fn)`: Adds a new task to the queue. Returns the task instance.
 - `dequeue(task)`: Removes a specified task from the queue. Returns the queue instance.
+  - `task.cancel()` is called when the task is removed from the queue.
+- `schedule(fn)`: Similar to `enqueue()`, but returns a task instance with a non-`null` `promise` property that resolves when the task is executed.
+  - When the task is executed, the promise is resolved with the return value of `fn()`, or rejected with the error thrown by `fn()`, if any.
 - `clear()`: Clears all tasks from the queue. Returns the queue instance.
+  - `task.cancel()` is called for all tasks in the queue.
 - `startQueue()`: Starts the queue by calling `requestAnimationFrame()` and returns a function that cancels the animation frame.
 
 `fn` is a function that will be executed when the task is scheduled:
 
-- It will be called with the following arguments:
+- It will be called with an object containing the following properties:
   - `timeStamp`: A `DOMHighResTimeStamp` provided by `requestAnimationFrame()`, indicating the time when the frame started processing.
   - `task`: The `MicroTask` instance representing the current task.
   - `queue`: The `FrameQueue` instance.
-- Its return value will be ignored.
+- Its return value will be ignored by `enqueue()`, but it can be used by `schedule()` to resolve the task's promise.
 
 `task` is an instance of the `MicroTask` class. It is created by the `enqueue()` method when a new task is added to the queue.
 
@@ -66,13 +72,13 @@ To use the `FrameQueue` class, import it into your project and create an instanc
 import {FrameQueue, frameQueue} from 'time-queues/FrameQueue.js';
 
 // Use the default global queue (preferred)
-frameQueue.enqueue((timeStamp, task, queue) => {
+frameQueue.enqueue(({timeStamp, task, queue}) => {
   console.log('Animation frame task with timestamp:', timeStamp);
 });
 
 // Or create your own queue with custom settings
 const customQueue = new FrameQueue(false, 10);
-customQueue.enqueue((timeStamp, task, queue) => {
+customQueue.enqueue(({timeStamp, task, queue}) => {
   // Update animation based on timestamp
   updateAnimation(timeStamp);
 });

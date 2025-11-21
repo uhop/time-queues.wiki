@@ -11,13 +11,15 @@ Usually `MicroTaskQueue` is used as a base class for other classes that implemen
 
 ## Technical specifications
 
+`MicroTaskQueue` is available as a named and default export.
+
 ```js
 const queue = new MicroTaskQueue(paused);
 ```
 
-- **Parameters**:
-  - `paused`: A boolean indicating whether the queue should start in a paused state.
-- **Return Value**: Returns an instance of the `MicroTaskQueue` class.
+### Constructor parameters
+
+- `paused`: A boolean indicating whether the queue should start in a paused state.
 
 ### Instance properties
 
@@ -33,11 +35,16 @@ const queue = new MicroTaskQueue(paused);
 - `resume()`: Resumes the queue, allowing tasks to be executed again. Returns the queue instance.
 - `enqueue(fn)`: Adds a new task to the queue, wrapping the provided function in a `MicroTask` instance. Returns the task instance.
 - `dequeue(task)`: Removes a specified task from the queue. Returns the queue instance.
+  - `task.cancel()` is called when the task is removed from the queue.
+- `schedule(fn)`: Similar to `enqueue()`, but returns a task instance with a non-`null` `promise` property that resolves when the task is executed.
+  - When the task is executed, the promise is resolved with the return value of `fn()`, or rejected with the error thrown by `fn()`, if any.
 - `clear()`: Clears all tasks from the queue. Returns the queue instance.
+  - `task.cancel()` is called for all tasks in the queue.
 
-`fn` is a function that will be executed when the task is scheduled. It will be called with queue-specific arguments, and its return value will be ignored.
+`fn` is a function that will be executed when the task is scheduled. It will be called with queue-specific arguments, and its return value will be ignored
+by `enqueue()`, but it can be used by `schedule()` to resolve the task's promise.
 
-`task` is an instance of the `MicroTask` class. It is created by the `enqueue()` method when a new task is added to the queue.
+`task` is an instance of the `MicroTask` class. It is created by the `enqueue()` or `schedule()` methods when a new task is added to the queue.
 
 ## Usage instructions
 

@@ -13,6 +13,8 @@ _Since version 1.2.0._
 
 ## Technical specifications
 
+`Counter` is available as a named and default export.
+
 ```js
 import Counter from 'time-queues/Counter.js';
 
