@@ -38,26 +38,34 @@ new LimitedQueue(limit: number, paused?: boolean)
 - `enqueue(fn)`: Enqueues a microtask
   - **Parameters**: `fn` - The function to execute when the microtask is scheduled
   - **Returns**: The enqueued microtask
-  
+
 - `dequeue(task)`: Dequeues a microtask
   - **Parameters**: `task` - The microtask to dequeue
   - **Returns**: The queue
-  
+
 - `schedule(fn)`: Schedules a microtask
   - **Parameters**: `fn` - The function to execute. If `undefined` or `null`, the task's promise will be resolved with function's arguments. Otherwise, it is resolved with the function's return value
   - **Returns**: The task object
-  
+
 - `clear()`: Clears the queue
   - **Returns**: The queue
-  
+
 - `pause()`: Pauses the queue
   - **Returns**: The queue
-  
+
 - `resume()`: Resumes the queue
   - **Returns**: The queue
-  
+
 - `startQueue()`: Starts the queue (internal use)
   - **Returns**: The function that stops the queue or null
+
+`fn` is a function that will be executed when the task is scheduled:
+
+- It will be called with an object containing the following properties:
+  - `task`: The task instance representing the current task.
+  - `queue`: The `LimitedQueue` instance.
+- It will be called in the context of the task object.
+- Its return value will be ignored by `enqueue()`, but it can be used by `schedule()` to resolve the task's promise.
 
 ### Additional exports
 

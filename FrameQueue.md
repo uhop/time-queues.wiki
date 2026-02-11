@@ -56,6 +56,7 @@ void frameQueue;
   - `timeStamp`: A `DOMHighResTimeStamp` provided by `requestAnimationFrame()`, indicating the time when the frame started processing.
   - `task`: The `MicroTask` instance representing the current task.
   - `queue`: The `FrameQueue` instance.
+- It will be called in the context of the task object.
 - Its return value will be ignored by `enqueue()`, but it can be used by `schedule()` to resolve the task's promise.
 
 `task` is an instance of the `MicroTask` class. It is created by the `enqueue()` method when a new task is added to the queue.
