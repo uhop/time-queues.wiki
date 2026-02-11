@@ -50,6 +50,7 @@ This wiki contains detailed documentation for all components of the `time-queues
 - [debounce()](<./debounce()>): Delay function execution until input stabilizes
 - [sample()](<./sample()>): Execute function at regular intervals
 - [audit()](<./audit()>): Execute function after specified delay
+- [batch()](<./batch()>): Execute asynchronous operations with controlled concurrency
 
 ## Getting Started
 
