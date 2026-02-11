@@ -1,0 +1,100 @@
+# Description
+
+The `LimitedQueue` class is an extension of `ListQueue` that provides controlled concurrency for task execution. It limits the number of tasks that can run simultaneously, making it useful for managing resource-intensive operations or API calls that need to be throttled.
+
+## Key features
+
+- **Concurrency control**: Limits the maximum number of tasks that can execute simultaneously
+- **Inherits from ListQueue**: Maintains all functionality of the base queue implementation
+- **Active task tracking**: Provides visibility into how many tasks are currently running
+- **Dynamic limit adjustment**: Allows changing the concurrency limit at runtime
+- **Automatic task processing**: Automatically starts new tasks when others complete
+
+## Technical specifications
+
+`LimitedQueue` is available as a named and default export.
+
+```js
+import LimitedQueue from 'time-queues/LimitedQueue.js';
+```
+
+### Constructor
+
+```ts
+new LimitedQueue(limit: number, paused?: boolean)
+```
+
+- **Parameters**:
+  - `limit`: The maximum number of tasks that can be run in parallel
+  - `paused`: Whether the queue should start paused (optional, default is false)
+
+### Instance properties
+
+- `taskLimit`: Gets or sets the maximum number of tasks that can run in parallel
+- `activeTasks`: Gets the number of currently running tasks
+
+### Instance methods
+
+- `enqueue(fn)`: Enqueues a microtask
+  - **Parameters**: `fn` - The function to execute when the microtask is scheduled
+  - **Returns**: The enqueued microtask
+  
+- `dequeue(task)`: Dequeues a microtask
+  - **Parameters**: `task` - The microtask to dequeue
+  - **Returns**: The queue
+  
+- `schedule(fn)`: Schedules a microtask
+  - **Parameters**: `fn` - The function to execute. If `undefined` or `null`, the task's promise will be resolved with function's arguments. Otherwise, it is resolved with the function's return value
+  - **Returns**: The task object
+  
+- `clear()`: Clears the queue
+  - **Returns**: The queue
+  
+- `pause()`: Pauses the queue
+  - **Returns**: The queue
+  
+- `resume()`: Resumes the queue
+  - **Returns**: The queue
+  
+- `startQueue()`: Starts the queue (internal use)
+  - **Returns**: The function that stops the queue or null
+
+### Additional exports
+
+- `Task`: Type definition for task objects used in the queue
+
+# Usage instructions
+
+```js
+import LimitedQueue from 'time-queues/LimitedQueue.js';
+
+// Create a queue with concurrency limit of 3
+const queue = new LimitedQueue(3);
+
+// Add tasks to the queue
+queue.enqueue(async () => {
+  console.log('Task 1 running');
+  await new Promise(resolve => setTimeout(resolve, 1000));
+  console.log('Task 1 completed');
+});
+
+queue.enqueue(async () => {
+  console.log('Task 2 running');
+  await new Promise(resolve => setTimeout(resolve, 500));
+  console.log('Task 2 completed');
+});
+
+// Change concurrency limit dynamically
+queue.taskLimit = 5; // Increase to 5 concurrent tasks
+
+// Pause and resume the queue
+queue.pause();
+queue.resume();
+```
+
+# Troubleshooting
+
+- **Tasks not executing**: Verify that the queue is not paused and that tasks are properly enqueued
+- **Concurrency limit not respected**: Ensure the limit is set to a positive integer value (minimum is 1)
+- **Memory issues**: Large numbers of queued tasks may cause memory pressure; consider processing tasks in batches
+- **Task execution errors**: Errors in individual tasks do not affect other tasks in the queue

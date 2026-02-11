@@ -35,6 +35,7 @@ This wiki contains detailed documentation for all components of the `time-queues
 - [Retainer](./Retainer): Manage resource lifecycle
 - [Throttler](./Throttler): Control execution rate based on keys
 - [Counter](./Counter): Track the number of pending tasks asynchronously
+- [LimitedQueue](./LimitedQueue): Queue with controlled concurrency
 
 ### Browser-Specific Components
 
