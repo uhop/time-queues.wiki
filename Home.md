@@ -9,7 +9,7 @@ Welcome to the `time-queues` wiki! This documentation provides comprehensive inf
 
 `time-queues` is an efficient, lightweight library for organizing asynchronous multitasking and scheduled tasks in JavaScript applications. It works seamlessly in browsers and server-side environments like Node.js, Deno, and Bun.
 
-The library provides elegant solutions for common timing and scheduling challenges, helping developers create responsive, efficient applications that follow best practices for resource management and user experience.
+The library provides elegant solutions for common timing and scheduling challenges, helping developers create responsive, efficient applications that follow best practices for resource management and user experience. It offers flexible queue implementations with concurrency control, browser performance optimization, and utility functions for common async patterns.
 
 ## Key Features
 
@@ -23,25 +23,28 @@ The library provides elegant solutions for common timing and scheduling challeng
 
 This wiki contains detailed documentation for all components of the `time-queues` library:
 
-### Core Components (base classes)
+### Core Task Queue Classes
 
 - [MicroTask](./MicroTask): Base class for deferred execution
 - [MicroTaskQueue](./MicroTaskQueue): Base class for task queues
 - [ListQueue](./ListQueue): List-based queue implementation
 
-### Resource Management
+### Concurrency Control
 
-- [Scheduler](./Scheduler): Time-based task scheduling
-- [Retainer](./Retainer): Manage resource lifecycle
-- [Throttler](./Throttler): Control execution rate based on keys
-- [Counter](./Counter): Track the number of pending tasks asynchronously
 - [LimitedQueue](./LimitedQueue): Queue with controlled concurrency
+- [Throttler](./Throttler): Control execution rate based on keys
+- [Counter](./Counter): Track pending task counts
 
 ### Browser-Specific Components
 
 - [IdleQueue](./IdleQueue): Execute tasks during browser idle periods
 - [FrameQueue](./FrameQueue): Execute tasks during animation frames
 - [PageWatcher](./PageWatcher): Monitor and respond to page lifecycle changes
+
+### Scheduling & Timing
+
+- [Scheduler](./Scheduler): Time-based task scheduling
+- [Retainer](./Retainer): Resource lifecycle management
 
 ### Utility Functions
 
@@ -51,7 +54,7 @@ This wiki contains detailed documentation for all components of the `time-queues
 - [debounce()](<./debounce()>): Delay function execution until input stabilizes
 - [sample()](<./sample()>): Execute function at regular intervals
 - [audit()](<./audit()>): Execute function after specified delay
-- [batch()](<./batch()>): Execute asynchronous operations with controlled concurrency
+- [batch()](<./batch()>): Execute async operations with controlled concurrency
 
 ## Getting Started
 
