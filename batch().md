@@ -39,23 +39,14 @@ A promise that resolves when all functions have completed to an array of results
 import batch from 'time-queues/batch.js';
 
 // Example with functions returning promises
-const promises = [
-  () => fetch('/api/data1'),
-  () => fetch('/api/data2'),
-  () => fetch('/api/data3')
-];
+const promises = [() => fetch('/api/data1'), () => fetch('/api/data2'), () => fetch('/api/data3')];
 
 batch(promises, 2).then(results => {
   console.log('All requests completed:', results);
 });
 
 // Example with mixed types
-const mixed = [
-  () => Promise.resolve(1),
-  fetch('/api/data'),
-  'static value',
-  42
-];
+const mixed = [() => Promise.resolve(1), fetch('/api/data'), 'static value', 42];
 
 batch(mixed).then(results => {
   console.log('Mixed results:', results); // [1, Response, 'static value', 42]

@@ -14,7 +14,13 @@ The `random-sleep` module provides functions for creating randomized delays with
 All functions defined in `random-sleep` are available as named exports. `randomSleep()` is the default export.
 
 ```js
-import {randomUniformSleep, randomNormalSleep, randomExpoSleep, randomParetoSleep, randomSleep} from 'time-queues/random-sleep.js';
+import {
+  randomUniformSleep,
+  randomNormalSleep,
+  randomExpoSleep,
+  randomParetoSleep,
+  randomSleep
+} from 'time-queues/random-sleep.js';
 ```
 
 # Random sleep functions
@@ -71,7 +77,13 @@ Creates a promise that resolves after a random delay from a uniform distribution
 To use the `random-sleep` module, import the desired functions and use them to create randomized delays:
 
 ```js
-import {randomUniformSleep, randomNormalSleep, randomExpoSleep, randomParetoSleep, randomSleep} from 'time-queues/random-sleep.js';
+import {
+  randomUniformSleep,
+  randomNormalSleep,
+  randomExpoSleep,
+  randomParetoSleep,
+  randomSleep
+} from 'time-queues/random-sleep.js';
 
 // Create a random uniform sleep function between 1000-3000ms
 const randomDelay = randomUniformSleep(1000, 3000);
