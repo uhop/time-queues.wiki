@@ -56,6 +56,11 @@ This wiki contains detailed documentation for all components of the `time-queues
 - [audit()](<./audit()>): Execute function after specified delay
 - [batch()](<./batch()>): Execute async operations with controlled concurrency
 
+### Random Distribution Utilities
+
+- [random-dist](./random-dist): Generate random numbers from various probability distributions
+- [random-sleep](./random-sleep): Create randomized delays with various probability distributions
+
 ## Getting Started
 
 To get started with `time-queues`, install it via npm:
