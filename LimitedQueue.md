@@ -9,6 +9,7 @@ The `LimitedQueue` class is an extension of `ListQueue` that provides controlled
 - **Active task tracking**: Provides visibility into how many tasks are currently running
 - **Dynamic limit adjustment**: Allows changing the concurrency limit at runtime
 - **Automatic task processing**: Automatically starts new tasks when others complete
+- **Idle state monitoring**: Provides ability to wait for queue to become idle
 
 ## Technical specifications
 
@@ -32,6 +33,9 @@ new LimitedQueue(limit: number, paused?: boolean)
 
 - `taskLimit`: Gets or sets the maximum number of tasks that can run in parallel
 - `activeTasks`: Gets the number of currently running tasks
+- `isIdle`: Gets whether the queue is idle (no active tasks and no queued tasks)
+- `paused`: Inherits from `ListQueue` - indicates whether the queue is currently paused
+- `stopQueue`: Inherits from `ListQueue` - function that stops the queue or null
 
 ### Instance methods
 
@@ -55,6 +59,9 @@ new LimitedQueue(limit: number, paused?: boolean)
 
 - `resume()`: Resumes the queue
   - **Returns**: The queue
+
+- `waitForIdle()`: Waits for the queue to become idle
+  - **Returns**: A promise that resolves when the queue becomes idle
 
 - `startQueue()`: Starts the queue (internal use)
   - **Returns**: The function that stops the queue or null
@@ -94,6 +101,9 @@ queue.enqueue(async () => {
 
 // Change concurrency limit dynamically
 queue.taskLimit = 5; // Increase to 5 concurrent tasks
+
+// Wait for queue to become idle
+await queue.waitForIdle();
 
 // Pause and resume the queue
 queue.pause();
