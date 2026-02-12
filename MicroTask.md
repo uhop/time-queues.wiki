@@ -8,6 +8,7 @@ Usually `MicroTask` is used as a base class for other classes that need to sched
 
 - **Encapsulation**: Wraps a function for deferred execution.
 - **Microtask Scheduling**: Can be used to schedule tasks that need to run immediately after the current script but before any rendering.
+- **Promise Support**: Supports creating and resolving promises for asynchronous task completion.
 
 ## Technical specifications
 
@@ -26,14 +27,14 @@ const task = new MicroTask(fn);
 
 - `fn`: The function to be executed later. It will be called with queue-specific arguments, and its return value will be ignored by `enqueue()`,
   but it can be used by `schedule()` to resolve the task's promise.
+- `isCanceled`: A boolean indicating whether the task has been canceled.
 - `promise`: A promise that can be resolved when the task is executed or `null`.
-- `isCancelled`: A boolean indicating whether the task has been cancelled.
 
 ### Instance methods
 
-- `makePromise()`: Creates a promise that can be resolved when the task is executed.
-- `resolve(value)`: Resolves the task's promise with the specified value.
-- `cancel()`: Cancels the task, preventing it from being executed. Returns the task instance. It is a no-op if the task has already been executed, cancelled, or has no promise.
+- `makePromise()`: Creates a promise that can be resolved when the task is executed. Returns the task instance.
+- `resolve(value)`: Resolves the task's promise with the specified value. Returns the task instance.
+- `cancel(error)`: Cancels the task, preventing it from being executed. Returns the task instance. It is a no-op if the task has already been executed, canceled, or has no promise. If an error is provided, it will be used as the cause of the cancellation.
 
 # Usage instructions
 
@@ -47,10 +48,11 @@ const logTask = new MicroTask(() => console.log('Task executed!'));
 // Execute the task
 logTask.fn(); // Will log 'Task executed!'
 logTask.promise; // null
-logTask.isCancelled; // false
+logTask.isCanceled; // false
 ```
 
 # Troubleshooting
 
 - **Function Not Executing**: Ensure that the function passed to `MicroTask` is defined and can be executed without errors.
 - **Microtask Queue Issues**: If tasks are not executing as expected, ensure that the microtask queue is being processed correctly in your environment.
+- **Promise Not Resolving**: Make sure `makePromise()` is called before trying to resolve the task.
