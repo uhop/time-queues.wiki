@@ -27,7 +27,6 @@ Creates a function that returns a promise which resolves after a random delay fr
   - `min` (number): The minimum delay in milliseconds
   - `max` (number): The maximum delay in milliseconds
 - **Returns**: A function that returns a `Promise` resolving after the random delay
-- **TypeScript Support**: Includes TypeScript definitions for type safety
 
 ## randomNormalSleep(mean, stdDev, skewness = 0)
 
@@ -38,28 +37,25 @@ Creates a function that returns a promise which resolves after a random delay fr
   - `stdDev` (number): The standard deviation of the delay
   - `skewness` (number, optional): The skewness of the distribution (default is 0)
 - **Returns**: A function that returns a `Promise` resolving after the random delay
-- **TypeScript Support**: Includes TypeScript definitions for type safety
 
-## randomExpoSleep(min, max, lambda)
+## randomExpoSleep(rate, range, base)
 
 Creates a function that returns a promise which resolves after a random delay from an exponential distribution.
 
 - **Parameters**:
-  - `min` (number): The minimum delay in milliseconds
-  - `max` (number): The maximum delay in milliseconds
-  - `lambda` (number): The rate parameter of the exponential distribution
+  - `rate` (number): The rate parameter of the exponential distribution, e.g., 0.1 means about 10 times per `range`
+  - `range` (number): The range in milliseconds for `rate`
+  - `base` (number): The additional delay in milliseconds (default is 0)
 - **Returns**: A function that returns a `Promise` resolving after the random delay
-- **TypeScript Support**: Includes TypeScript definitions for type safety
 
-## randomParetoSleep(min, alpha)
+## randomParetoSleep(min, ratio)
 
 Creates a function that returns a promise which resolves after a random delay from a Pareto distribution.
 
 - **Parameters**:
   - `min` (number): The minimum delay in milliseconds
-  - `alpha` (number): The shape parameter of the distribution
+  - `ratio` (number): The ratio that defines the shape parameter of the distribution, e.g., 0.8 means the 80/20 Pareto rule. It should be between 0.5 and 1. Default: 0.8.
 - **Returns**: A function that returns a `Promise` resolving after the random delay
-- **TypeScript Support**: Includes TypeScript definitions for type safety
 
 ## randomSleep(max, min = 0)
 
@@ -69,7 +65,6 @@ Creates a promise that resolves after a random delay from a uniform distribution
   - `max` (number): The maximum delay in milliseconds
   - `min` (number, optional): The minimum delay in milliseconds (default is 0)
 - **Returns**: A `Promise` resolving after the random delay
-- **TypeScript Support**: Includes TypeScript definitions for type safety
 
 # Usage Instructions
 
@@ -86,12 +81,16 @@ await randomDelay(); // Waits 1000-3000ms
 const normalDelay = randomNormalSleep(2000, 500);
 await normalDelay(); // Waits around 2000ms with some variation
 
+// Exponential delay
+const exponentialDelay = randomExpoSleep(0.5, 5000); // Exponential distribution with lambda = 0.5 over 5000ms range
+await exponentialDelay(); // Waits with exponential distribution
+
+// Pareto delay for 95%/5%
+const paretoDelay = randomParetoSleep(0.95, 1000); // Pareto distribution over 1000ms range
+await paretoDelay(); // Waits with Pareto distribution
+
 // Use the direct function for simple cases
 await randomSleep(5000); // Waits 0-5000ms
-
-// Combine with existing sleep function
-const customDelay = randomExpoSleep(0, 5000, 0.001); // Exponential distribution with lambda = 0.001 over 5000ms range
-await customDelay(); // Waits with exponential distribution
 ```
 
 # Troubleshooting
