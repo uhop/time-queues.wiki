@@ -11,7 +11,7 @@ The `random-dist` module provides functions for generating random numbers from v
 
 ## Technical specifications
 
-Functions defined in `random-dist` are available as named exports.
+All functions defined in `random-dist` are available as named exports.
 
 ```js
 import {uniform, normal, expo, pareto} from 'time-queues/random-dist.js';
