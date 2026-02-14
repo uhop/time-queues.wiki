@@ -36,8 +36,9 @@ const queue = new MicroTaskQueue(paused);
 - `enqueue(fn)`: Adds a new task to the queue, wrapping the provided function in a `MicroTask` instance. Returns the task instance.
 - `dequeue(task)`: Removes a specified task from the queue. Returns the queue instance.
   - `task.cancel()` is called when the task is removed from the queue.
-- `schedule(fn)`: Similar to `enqueue()`, but returns a task instance with a non-`null` `promise` property that resolves when the task is executed.
+- `schedule(fn, ...args)`: Similar to `enqueue()`, but returns a task instance with a non-`null` `promise` property that resolves when the task is executed.
   - When the task is executed, the promise is resolved with the return value of `fn()`, or rejected with the error thrown by `fn()`, if any.
+  - `args` is there to accommodate any additional arguments that will be passed to `enqueue()`. They can be used in subclasses to customize the task's behavior.
 - `clear()`: Clears all tasks from the queue. Returns the queue instance.
   - `task.cancel()` is called for all tasks in the queue.
 
