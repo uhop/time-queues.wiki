@@ -73,3 +73,13 @@ Note that `ListQueue` is designed to be a base class for other list-based queues
 - **Queue Not Starting**: Ensure that the `startQueue()` method is properly implemented in your subclass if you're extending `ListQueue`.
 - **Tasks Not Executing**: Check if the queue is paused. If it is, call `resume()` to start task execution.
 - **Unexpected Queue Behavior**: Verify that the `stopQueue` function is properly cleaning up resources when the queue is paused or cleared.
+
+# See Also
+
+- [MicroTaskQueue](./MicroTaskQueue) - Parent class
+- [IdleQueue](./IdleQueue) - Browser idle queue (extends ListQueue)
+- [FrameQueue](./FrameQueue) - Animation frame queue (extends ListQueue)
+- [Scheduler](./Scheduler) - Time-based scheduler (extends ListQueue)
+- [LimitedQueue](./LimitedQueue) - Concurrency-controlled queue (extends ListQueue)
+- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+

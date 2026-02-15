@@ -1,5 +1,3 @@
-// wiki/whenDomLoaded().md
-
 # Description
 
 The `whenDomLoaded()` function is a utility that allows you to execute a callback function once the DOM content has fully loaded. This is particularly useful for scripts that need to manipulate the DOM after it is ready.
@@ -41,3 +39,10 @@ This will log a message to the console once the DOM content is fully loaded.
 
 - **Callback Not Executing**: Ensure that the `whenDomLoaded()` function is called before the DOM content is fully loaded. If it's called afterward, the callback will execute immediately.
 - **Multiple Callbacks**: If multiple callbacks are registered, they will all execute in the order they were added once the DOM is ready. Ensure that the order of execution is as expected.
+
+# See Also
+
+- [whenLoaded()](./whenLoaded()) - Similar utility for full page load
+- [defer()](./defer()) - Execute callbacks in the next tick
+- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+

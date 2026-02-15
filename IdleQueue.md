@@ -100,3 +100,11 @@ customQueue.clear(); // Clear all tasks
 - **Tasks Not Executing**: Ensure that the browser supports `requestIdleCallback()`. If not, consider using a polyfill or an alternative approach.
 - **Tasks Taking Too Long**: If tasks are taking too long to execute, consider breaking them into smaller chunks or adjusting the `timeoutBatchInMs` parameter.
 - **High Priority Tasks Delayed**: Remember that `IdleQueue` is designed for background tasks. For high-priority tasks that need immediate execution, consider using a different queue type.
+
+# See Also
+
+- [ListQueue](./ListQueue) - Parent class
+- [FrameQueue](./FrameQueue) - Browser animation frame queue
+- [Scheduler](./Scheduler) - Time-based scheduling
+- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+

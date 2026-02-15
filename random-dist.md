@@ -80,3 +80,10 @@ const paretoValue = pareto(1, 3);
 - **Invalid parameters**: Ensure that distribution parameters are valid (e.g., standard deviation should be positive)
 - **Unexpected results**: Verify that the correct distribution function is being used for your use case
 - **Performance**: For high-frequency generation, consider caching distribution parameters or using more efficient algorithms for specific cases
+
+# See Also
+
+- [random-sleep](./random-sleep) - Randomized delays using these distributions
+- [Scheduler](./Scheduler) - Time-based scheduling
+- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+

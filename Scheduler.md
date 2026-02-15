@@ -134,3 +134,11 @@ customScheduler.clear(); // Clear all tasks
 - **Tasks Executing Too Early or Too Late**: Adjust the `tolerance` parameter when creating the scheduler to fine-tune the timing precision.
 - **High CPU Usage**: If you have many repeating tasks, consider using longer intervals or consolidating multiple operations into fewer tasks.
 - **Memory Leaks**: Ensure that you're properly removing tasks that are no longer needed, especially for repeating tasks that might run indefinitely.
+
+# See Also
+
+- [ListQueue](./ListQueue) - Parent class
+- [sleep()](./sleep()) - Simple delay function
+- [random-sleep](./random-sleep) - Randomized delays
+- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+

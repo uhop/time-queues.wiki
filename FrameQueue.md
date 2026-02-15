@@ -95,3 +95,11 @@ customQueue.clear(); // Clear all tasks
 - **Animation Not Smooth**: If animations are not smooth, consider adjusting the `batchInMs` parameter to ensure tasks don't take too long to execute in a single frame. Aim for tasks that complete within 16ms (for 60fps).
 - **Tasks Not Executing**: Ensure that the browser supports `requestAnimationFrame()`. If not, consider using a polyfill.
 - **Tasks Taking Too Long**: Break complex tasks into smaller chunks to avoid blocking the animation frame for too long.
+
+# See Also
+
+- [ListQueue](./ListQueue) - Parent class
+- [IdleQueue](./IdleQueue) - Browser idle queue
+- [Scheduler](./Scheduler) - Time-based scheduling
+- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+

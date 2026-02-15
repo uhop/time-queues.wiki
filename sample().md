@@ -42,3 +42,11 @@ sampledLog(); // Subsequent calls within 1000ms will be ignored
 
 - **Function Not Executing**: Ensure that the delay (ms) is set correctly and that the function is being called within the expected timeframe.
 - **Arguments Not Passed**: The last arguments are retained and passed after the delay; ensure that the function being sampled can handle the arguments properly and passed values are not modified.
+
+# See Also
+
+- [throttle()](./throttle()) - Rate limiting function
+- [audit()](./audit()) - Execute after delay
+- [Scheduler](./Scheduler) - Time-based scheduling
+- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+

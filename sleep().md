@@ -38,3 +38,11 @@ await sleep(date);
 
 - **Invalid Input**: Ensure that the input is a valid number of milliseconds or a `Date` object.
 - **Promise Resolution**: The function returns a promise that resolves after the specified duration. Ensure that you are using `await` when calling the function.
+
+# See Also
+
+- [Scheduler](./Scheduler) - Time-based scheduling
+- [random-sleep](./random-sleep) - Randomized delays
+- [defer()](./defer()) - Execute on next tick
+- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+

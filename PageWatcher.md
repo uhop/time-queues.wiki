@@ -110,3 +110,11 @@ pageWatcher.enqueue(watchStates(frameQueue, ['active']), true);
 - **Events Not Firing**: Ensure that the watcher is not paused. If it is, call `resume()` to start listening for page lifecycle events.
 - **Unexpected Behavior in Different Browsers**: Be aware that page lifecycle events may behave differently across browsers. Test your implementation in multiple browsers.
 - **Tasks Not Executing**: Check if the tasks are properly enqueued and that the watcher is correctly monitoring the page state.
+
+# See Also
+
+- [MicroTaskQueue](./MicroTaskQueue) - Parent class
+- [FrameQueue](./FrameQueue) - Animation frame queue commonly used together
+- [IdleQueue](./IdleQueue) - Browser idle queue
+- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+

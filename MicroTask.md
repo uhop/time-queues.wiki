@@ -56,3 +56,10 @@ logTask.isCanceled; // false
 - **Function Not Executing**: Ensure that the function passed to `MicroTask` is defined and can be executed without errors.
 - **Microtask Queue Issues**: If tasks are not executing as expected, ensure that the microtask queue is being processed correctly in your environment.
 - **Promise Not Resolving**: Make sure `makePromise()` is called before trying to resolve the task.
+
+# See Also
+
+- [MicroTaskQueue](./MicroTaskQueue) - Queue that manages MicroTasks
+- [CancelTaskError](./CancelTaskError) - Error used when canceling tasks
+- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+

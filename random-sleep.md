@@ -111,3 +111,11 @@ await randomSleep(5000); // Waits 0-5000ms
 - **Invalid parameters**: Ensure that parameters for each distribution are valid (e.g., standard deviation should be positive)
 - **Performance**: For high-frequency usage, consider caching generated delay functions instead of creating new ones repeatedly
 - **Integration issues**: Make sure to `await` the returned promises when using the function-based approaches
+
+# See Also
+
+- [random-dist](./random-dist) - Random number distributions used internally
+- [sleep()](./sleep()) - Simple delay function
+- [Scheduler](./Scheduler) - Time-based scheduling
+- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+

@@ -59,3 +59,10 @@ batch(mixed).then(results => {
 - **Unexpected results order**: The results array maintains the same order as the input array, regardless of completion order.
 - **Limit not working**: Ensure the limit parameter is a positive integer. Values less than 1 will be set to 1.
 - **Memory issues with large arrays**: For very large arrays of operations, consider batching them into smaller chunks to avoid memory pressure.
+
+# See Also
+
+- [LimitedQueue](./LimitedQueue) - Queue with concurrency control
+- [Scheduler](./Scheduler) - Time-based task scheduling
+- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+

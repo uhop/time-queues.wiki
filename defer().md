@@ -35,3 +35,10 @@ defer(log); // Will execute log after the current call stack is cleared
 
 - **Function Not Executing**: Ensure that the function passed to `defer` is defined and can be executed without errors.
 - **Compatibility Issues**: If `requestIdleCallback` is not supported, ensure that the fallback methods are functioning as expected.
+
+# See Also
+
+- [sleep()](./sleep()) - Promise-based delay
+- [IdleQueue](./IdleQueue) - Browser idle queue (uses defer internally)
+- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+

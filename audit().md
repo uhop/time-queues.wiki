@@ -48,3 +48,10 @@ setTimeout(() => auditedLog('Fourth call'), 3000); // Executes after 2000ms
 
 - **Function Not Executing**: Ensure that the delay (ms) is set correctly and that the function is not being called too frequently.
 - **Arguments Not Passed**: The last arguments are retained and passed after the delay; ensure that the function being audited can handle the arguments properly and passed values are not modified.
+
+# See Also
+
+- [debounce()](./debounce()) - Similar function for stabilizing input
+- [sample()](./sample()) - Execute at regular intervals
+- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+

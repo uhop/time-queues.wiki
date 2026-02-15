@@ -43,3 +43,10 @@ debouncedLog();
 
 - **Function Not Executing**: Ensure that the debounced function is being called correctly and that the wait time (ms) is set appropriately.
 - **Performance Issues**: If the function is still being called too frequently, consider increasing the delay time.
+
+# See Also
+
+- [throttle()](./throttle()) - Rate limiting function
+- [audit()](./audit()) - Execute after delay
+- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+

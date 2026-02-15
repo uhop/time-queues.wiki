@@ -75,3 +75,10 @@ await counter.waitFor(count => count <= 5); // Wait until count is 5 or less
 - **Counter not updating as expected:** Double-check that you are using `increment()`, `decrement()`, and `advance()` appropriately, and that you are not overwriting the counter value unexpectedly without using the setter.
 
 If you encounter other issues, verify that you are not manipulating the counter from multiple places in a way that could lead to race conditions.
+
+# See Also
+
+- [LimitedQueue](./LimitedQueue) - Queue using Counter for concurrency control
+- [Retainer](./Retainer) - Resource lifecycle management
+- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+
