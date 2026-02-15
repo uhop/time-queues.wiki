@@ -1,5 +1,7 @@
 # Description
 
+_Since version 1.3.0._
+
 The `LimitedQueue` class is an extension of `ListQueue` that provides controlled concurrency for task execution. It limits the number of tasks that can run simultaneously, making it useful for managing resource-intensive operations or API calls that need to be throttled.
 
 ## Key features

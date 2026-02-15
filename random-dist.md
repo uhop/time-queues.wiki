@@ -1,5 +1,7 @@
 # Description
 
+_Since version 1.3.0._
+
 The `random-dist` module provides functions for generating random numbers from various probability distributions. These functions are useful for creating randomized behavior in applications, simulations, and statistical sampling.
 
 ## Key features

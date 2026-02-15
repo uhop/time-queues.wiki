@@ -1,5 +1,7 @@
 # Description
 
+_Since version 1.3.0._
+
 The `random-sleep` module provides functions for creating randomized delays with various probability distributions. These functions are useful for creating more natural timing patterns in applications, simulations, and rate limiting scenarios where uniform delays would be too predictable.
 
 ## Key features

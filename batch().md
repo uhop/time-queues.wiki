@@ -1,5 +1,7 @@
 # Description
 
+_Since version 1.3.0._
+
 The `batch` function runs asynchronous operations in parallel, with a configurable limit on how many operations run simultaneously. It accepts an array of functions, promises, or values and returns a promise that resolves when all operations have completed. This function is modeled after `Promise.all()` but with controlled parallelism.
 
 ## Key features

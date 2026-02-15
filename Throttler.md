@@ -1,5 +1,7 @@
 # Description
 
+_Since version 1.1.0._
+
 `Throttler` is a utility class that limits the rate at which operations can be performed based on a key. It ensures that operations with the same key are spaced out by a minimum time interval, preventing excessive resource usage and rate limiting issues.
 
 Usually `Throttler` is used to control the frequency of API calls, database operations, or any resource-intensive tasks that need to be limited to prevent overloading systems or hitting rate limits.

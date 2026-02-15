@@ -1,5 +1,7 @@
 # Description
 
+_Since version 1.1.0._
+
 `Retainer` is a utility class designed to manage the lifecycle of expensive resources. It creates resources on demand, keeps them alive while they're being used, and automatically destroys them after a specified retention period when they're no longer needed. This pattern is particularly useful for optimizing resource usage in applications that need to balance performance with memory efficiency.
 
 ## Key features
