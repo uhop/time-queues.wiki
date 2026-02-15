@@ -99,8 +99,8 @@ await normalDelay(); // Waits around 2000ms with some variation
 const exponentialDelay = randomExpoSleep(0.25, 5000);
 await exponentialDelay(); // Waits with exponential distribution
 
-// Pareto delay for 95%/5% over 1000ms range
-const paretoDelay = randomParetoSleep(0.95, 1000);
+// Pareto delay with minimum 1000ms and 80/20 rule
+const paretoDelay = randomParetoSleep(1000, 0.8);
 await paretoDelay(); // Waits with Pareto distribution
 
 // Use the direct function for simple cases

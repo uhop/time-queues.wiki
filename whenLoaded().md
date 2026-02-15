@@ -16,24 +16,46 @@ The `whenLoaded()` function is a utility that allows you to execute a callback f
 whenLoaded(fn);
 ```
 
+### `whenLoaded(fn)`
+
 - **Parameters**:
-  - `fn`: The callback function to be executed once the DOM is fully loaded. It will be called with no arguments and the return value is ignored.
+  - `fn`: The callback function to be executed once the page is fully loaded. It will be called with no arguments and the return value is ignored.
 - **Return Value**: Returns `undefined`.
-- **TypeScript Support**: The module includes TypeScript definitions for type safety.
-- **Dependency**: Utilizes `ValueList` from `list-toolkit` for managing the callback queue.
-- **Strict Mode**: The code is written in strict mode to avoid common JavaScript pitfalls.
+
+### `scheduleWhenLoaded(fn)`
+
+A promise-based version of `whenLoaded`.
+
+- **Parameters**:
+  - `fn`: The function to schedule. If `null` or `undefined`, the promise resolves with `undefined`.
+- **Return Value**: Returns a `Promise` that resolves with the return value of `fn()`, or rejects if `fn()` throws.
+
+### `remove(fn)`
+
+Removes a previously queued function from the waiting list.
+
+- **Parameters**:
+  - `fn`: The function to remove.
+- **Return Value**: Returns `true` if the function was found and removed, `false` otherwise.
 
 # Usage instructions
 
 To use the `whenLoaded()` function, import it into your project and pass your callback function as an argument. Here’s an example:
 
 ```js
-import whenLoaded from 'time-queues/when-loaded.js';
+import whenLoaded, {scheduleWhenLoaded, remove} from 'time-queues/when-loaded.js';
 
 whenLoaded(() => console.log('Document is fully loaded!'));
-```
 
-This will log a message to the console once the document is fully loaded.
+// Promise-based version
+const result = await scheduleWhenLoaded(() => document.title);
+console.log('Page title:', result);
+
+// Remove a queued callback
+const myCallback = () => console.log('hello');
+whenLoaded(myCallback);
+remove(myCallback); // returns true if removed
+```
 
 # Troubleshooting
 

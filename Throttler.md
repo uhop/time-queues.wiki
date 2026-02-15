@@ -37,6 +37,7 @@ const throttler = new Throttler({
 - `throttleTimeout`: The minimum time in milliseconds between operations with the same key.
 - `neverSeenTimeout`: The delay in milliseconds for keys that have never been seen before.
 - `vacuumPeriod`: The interval in milliseconds at which expired keys are removed from memory.
+- `lastSeen`: A `Map` tracking last seen times per key.
 
 ### Instance getters
 

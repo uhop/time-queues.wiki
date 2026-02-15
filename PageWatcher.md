@@ -113,7 +113,7 @@ pageWatcher.enqueue(watchStates(frameQueue, ['active']), true);
 
 # See Also
 
-- [MicroTaskQueue](./MicroTaskQueue) - Parent class
+- [ListQueue](./ListQueue) - Parent class
 - [FrameQueue](./FrameQueue) - Animation frame queue commonly used together
 - [IdleQueue](./IdleQueue) - Browser idle queue
 - [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples

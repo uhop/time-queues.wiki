@@ -79,7 +79,7 @@ Note that `ListQueue` is designed to be a base class for other list-based queues
 - [MicroTaskQueue](./MicroTaskQueue) - Parent class
 - [IdleQueue](./IdleQueue) - Browser idle queue (extends ListQueue)
 - [FrameQueue](./FrameQueue) - Animation frame queue (extends ListQueue)
-- [Scheduler](./Scheduler) - Time-based scheduler (extends ListQueue)
+- [Scheduler](./Scheduler) - Time-based scheduler (extends MicroTaskQueue)
 - [LimitedQueue](./LimitedQueue) - Concurrency-controlled queue (extends ListQueue)
 - [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
 

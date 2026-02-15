@@ -1,4 +1,4 @@
-## Description
+# Description
 
 `CancelTaskError` is a specialized `Error` subclass that represents the cancellation of a scheduled task in the time-queues system. It provides a clear, semantically meaningful way to signal that a task was intentionally canceled rather than failing due to an unexpected runtime error.
 
@@ -32,8 +32,30 @@ See [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Gl
 #### Constructor
 
 ```ts
-new CancelTaskError();
+new CancelTaskError(message?: string, options?: ErrorOptions);
 ```
+
+- `message`: The error message. Default is `'Task was canceled'`.
+- `options`: Standard `ErrorOptions`, supports `{cause}` for error chaining.
+
+# Usage instructions
+
+```js
+import CancelTaskError from 'time-queues/CancelTaskError.js';
+
+try {
+  // ... task execution
+} catch (error) {
+  if (error instanceof CancelTaskError) {
+    console.log('Task was canceled');
+  }
+}
+```
+
+# Troubleshooting
+
+- **Distinguishing cancellation from errors**: Use `instanceof CancelTaskError` to check if an error is a cancellation signal rather than an unexpected failure.
+- **Error cause**: When a task is canceled with an error, the original error is available via `error.cause`.
 
 # See Also
 

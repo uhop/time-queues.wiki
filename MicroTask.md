@@ -29,6 +29,7 @@ const task = new MicroTask(fn);
   but it can be used by `schedule()` to resolve the task's promise.
 - `isCanceled`: A boolean indicating whether the task has been canceled.
 - `promise`: A promise that can be resolved when the task is executed or `null`.
+- `settled`: A boolean indicating whether the task has been settled (resolved or rejected).
 
 ### Instance methods
 

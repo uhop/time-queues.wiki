@@ -15,20 +15,34 @@ The `defer` function is a utility that allows you to execute a given function af
 defer(fn);
 ```
 
+### `defer(fn)`
+
 - **Parameters**:
   - `fn`: The function to be executed after the current call stack. It will be called with no arguments and its return value will be ignored.
 - **Return Value**: Returns `undefined` as the function is executed asynchronously.
+
+### `scheduleDefer(fn)`
+
+A promise-based version of `defer`. Schedules a function to be called at the next available time and returns a promise.
+
+- **Parameters**:
+  - `fn`: The function to schedule. If `null` or `undefined`, the promise resolves with `undefined`.
+- **Return Value**: Returns a `Promise` that resolves with the return value of `fn()`, or rejects if `fn()` throws.
 
 # Usage instructions
 
 To use the `defer` function, import it into your project and pass the function you want to defer:
 
 ```js
-import defer from 'time-queues/defer.js';
+import defer, {scheduleDefer} from 'time-queues/defer.js';
 
 const log = () => console.log('Function executed!');
 
 defer(log); // Will execute log after the current call stack is cleared
+
+// Promise-based version
+const result = await scheduleDefer(() => 'done');
+console.log(result); // 'done'
 ```
 
 # Troubleshooting

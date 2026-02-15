@@ -90,27 +90,28 @@ To use the `Scheduler` class, import it into your project and create an instance
 import {Scheduler, scheduler, repeat} from 'time-queues/Scheduler.js';
 
 // Use the default global scheduler (preferred)
-scheduler.enqueue((task, scheduler) => {
+scheduler.enqueue(({task, scheduler}) => {
   console.log('This task runs after 1 second');
 }, 1000);
 
 // Schedule a task to run at a specific time
 const futureDate = new Date();
 futureDate.setMinutes(futureDate.getMinutes() + 5);
-scheduler.enqueue((task, scheduler) => {
+scheduler.enqueue(({task, scheduler}) => {
   console.log('This task runs 5 minutes from now');
 }, futureDate);
 
 // Use the promise-based API
 async function delayedOperation() {
   console.log('Starting delayed operation');
-  const {task, scheduler} = await scheduler.schedule(2000);
+  const task = scheduler.schedule(null, 2000);
+  await task.promise;
   console.log('Delayed operation completed after 2 seconds');
 }
 
 // Create a repeating task (runs every 3 seconds after 5 seconds delay)
 scheduler.enqueue(
-  repeat((task, scheduler) => {
+  repeat(({task, scheduler}) => {
     console.log('This task repeats every 3 seconds');
   }, 3000),
   5000
@@ -118,7 +119,7 @@ scheduler.enqueue(
 
 // Create your own scheduler with custom settings
 const customScheduler = new Scheduler(false, 10);
-customScheduler.enqueue((task, scheduler) => {
+customScheduler.enqueue(({task, scheduler}) => {
   console.log('Custom scheduler task');
 }, 500);
 
@@ -137,7 +138,7 @@ customScheduler.clear(); // Clear all tasks
 
 # See Also
 
-- [ListQueue](./ListQueue) - Parent class
+- [MicroTaskQueue](./MicroTaskQueue) - Parent class
 - [sleep()](./sleep()) - Simple delay function
 - [random-sleep](./random-sleep) - Randomized delays
 - [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples

@@ -16,24 +16,46 @@ The `whenDomLoaded()` function is a utility that allows you to execute a callbac
 whenDomLoaded(fn);
 ```
 
+### `whenDomLoaded(fn)`
+
 - **Parameters**:
   - `fn`: The callback function to be executed once the DOM is fully loaded. It will be called with no arguments and the return value is ignored.
 - **Return Value**: Returns `undefined`.
-- **TypeScript Support**: The module includes TypeScript definitions for type safety.
-- **Dependency**: Utilizes `ValueList` from `list-toolkit` for managing the callback queue.
-- **Strict Mode**: The code is written in strict mode to avoid common JavaScript pitfalls.
+
+### `scheduleWhenDomLoaded(fn)`
+
+A promise-based version of `whenDomLoaded`.
+
+- **Parameters**:
+  - `fn`: The function to schedule. If `null` or `undefined`, the promise resolves with `undefined`.
+- **Return Value**: Returns a `Promise` that resolves with the return value of `fn()`, or rejects if `fn()` throws.
+
+### `remove(fn)`
+
+Removes a previously queued function from the waiting list.
+
+- **Parameters**:
+  - `fn`: The function to remove.
+- **Return Value**: Returns `true` if the function was found and removed, `false` otherwise.
 
 # Usage instructions
 
 To use the `whenDomLoaded()` function, import it into your project and pass your callback function as an argument. Here’s an example:
 
 ```js
-import whenDomLoaded from 'time-queues/when-dom-loaded.js';
+import whenDomLoaded, {scheduleWhenDomLoaded, remove} from 'time-queues/when-dom-loaded.js';
 
 whenDomLoaded(() => console.log('DOM content is fully loaded!'));
-```
 
-This will log a message to the console once the DOM content is fully loaded.
+// Promise-based version
+const result = await scheduleWhenDomLoaded(() => document.title);
+console.log('Page title:', result);
+
+// Remove a queued callback
+const myCallback = () => console.log('hello');
+whenDomLoaded(myCallback);
+remove(myCallback); // returns true if removed
+```
 
 # Troubleshooting
 
