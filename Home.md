@@ -49,3 +49,9 @@ For installation, quick start, and browser notes see the [README](https://github
 
 - [whenDomLoaded()](<./whenDomLoaded()>) &mdash; run code when DOM is ready
 - [whenLoaded()](<./whenLoaded()>) &mdash; run code when page is fully loaded
+
+## For Contributors & AI Agents
+
+- [AGENTS.md](https://github.com/uhop/time-queues/blob/master/AGENTS.md) &mdash; project conventions for contributors and AI coding assistants
+- [llms.txt](https://github.com/uhop/time-queues/blob/master/llms.txt) &mdash; machine-readable project summary
+- [llms-full.txt](https://github.com/uhop/time-queues/blob/master/llms-full.txt) &mdash; full API reference for LLMs
