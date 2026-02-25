@@ -52,7 +52,5 @@ console.log(result); // 'done'
 
 # See Also
 
-- [sleep()](./sleep()) - Promise-based delay
+- [sleep()](<./sleep()>) - Promise-based delay
 - [IdleQueue](./IdleQueue) - Browser idle queue (uses defer internally)
-
-

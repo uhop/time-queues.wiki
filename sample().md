@@ -45,8 +45,6 @@ sampledLog(); // Subsequent calls within 1000ms will be ignored
 
 # See Also
 
-- [throttle()](./throttle()) - Rate limiting function
-- [audit()](./audit()) - Execute after delay
+- [throttle()](<./throttle()>) - Rate limiting function
+- [audit()](<./audit()>) - Execute after delay
 - [Scheduler](./Scheduler) - Time-based scheduling
-
-

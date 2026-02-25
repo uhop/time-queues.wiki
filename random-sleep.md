@@ -117,7 +117,5 @@ await randomSleep(5000); // Waits 0-5000ms
 # See Also
 
 - [random-dist](./random-dist) - Random number distributions used internally
-- [sleep()](./sleep()) - Simple delay function
+- [sleep()](<./sleep()>) - Simple delay function
 - [Scheduler](./Scheduler) - Time-based scheduling
-
-

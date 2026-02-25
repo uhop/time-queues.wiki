@@ -106,5 +106,3 @@ customQueue.clear(); // Clear all tasks
 - [ListQueue](./ListQueue) - Parent class
 - [FrameQueue](./FrameQueue) - Browser animation frame queue
 - [Scheduler](./Scheduler) - Time-based scheduling
-
-

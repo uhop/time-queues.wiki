@@ -87,5 +87,3 @@ const paretoValue = pareto(1, 3);
 
 - [random-sleep](./random-sleep) - Randomized delays using these distributions
 - [Scheduler](./Scheduler) - Time-based scheduling
-
-

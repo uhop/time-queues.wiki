@@ -101,5 +101,3 @@ customQueue.clear(); // Clear all tasks
 - [ListQueue](./ListQueue) - Parent class
 - [IdleQueue](./IdleQueue) - Browser idle queue
 - [Scheduler](./Scheduler) - Time-based scheduling
-
-

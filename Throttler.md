@@ -101,8 +101,6 @@ apiThrottler.startVacuum(); // Restart automatic cleanup
 
 # See Also
 
-- [throttle()](./throttle()) - Simple function-level throttling
+- [throttle()](<./throttle()>) - Simple function-level throttling
 - [LimitedQueue](./LimitedQueue) - Queue with concurrency control
 - [Scheduler](./Scheduler) - Time-based scheduling
-
-

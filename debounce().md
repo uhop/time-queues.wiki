@@ -46,7 +46,5 @@ debouncedLog();
 
 # See Also
 
-- [throttle()](./throttle()) - Rate limiting function
-- [audit()](./audit()) - Execute after delay
-
-
+- [throttle()](<./throttle()>) - Rate limiting function
+- [audit()](<./audit()>) - Execute after delay

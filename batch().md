@@ -66,5 +66,3 @@ batch(mixed).then(results => {
 
 - [LimitedQueue](./LimitedQueue) - Queue with concurrency control
 - [Scheduler](./Scheduler) - Time-based task scheduling
-
-

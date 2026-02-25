@@ -61,5 +61,3 @@ try {
 
 - [MicroTask](./MicroTask) - Task class that uses CancelTaskError
 - [MicroTaskQueue](./MicroTaskQueue) - Queue that cancels tasks with this error
-
-

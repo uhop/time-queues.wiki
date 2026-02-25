@@ -123,7 +123,5 @@ queue.resume();
 
 - [ListQueue](./ListQueue) - Parent class
 - [Counter](./Counter) - Task counting utility
-- [batch()](./batch()) - Alternative for batch processing
+- [batch()](<./batch()>) - Alternative for batch processing
 - [Throttler](./Throttler) - Rate limiting by key
-
-

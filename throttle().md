@@ -49,8 +49,6 @@ setTimeout(() => throttledLog('Fourth call'), 3000); // Executes
 
 # See Also
 
-- [debounce()](./debounce()) - Delay until input stabilizes
+- [debounce()](<./debounce()>) - Delay until input stabilizes
 - [Throttler](./Throttler) - Key-based rate limiting
-- [sample()](./sample()) - Execute at regular intervals
-
-
+- [sample()](<./sample()>) - Execute at regular intervals

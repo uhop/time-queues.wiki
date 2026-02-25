@@ -43,6 +43,4 @@ await sleep(date);
 
 - [Scheduler](./Scheduler) - Time-based scheduling
 - [random-sleep](./random-sleep) - Randomized delays
-- [defer()](./defer()) - Execute on next tick
-
-
+- [defer()](<./defer()>) - Execute on next tick

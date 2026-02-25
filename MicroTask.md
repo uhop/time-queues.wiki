@@ -62,5 +62,3 @@ logTask.isCanceled; // false
 
 - [MicroTaskQueue](./MicroTaskQueue) - Queue that manages MicroTasks
 - [CancelTaskError](./CancelTaskError) - Error used when canceling tasks
-
-

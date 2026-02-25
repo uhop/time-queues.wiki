@@ -64,7 +64,5 @@ remove(myCallback); // returns true if removed
 
 # See Also
 
-- [whenLoaded()](./whenLoaded()) - Similar utility for full page load
-- [defer()](./defer()) - Execute callbacks in the next tick
-
-
+- [whenLoaded()](<./whenLoaded()>) - Similar utility for full page load
+- [defer()](<./defer()>) - Execute callbacks in the next tick

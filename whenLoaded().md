@@ -64,7 +64,5 @@ remove(myCallback); // returns true if removed
 
 # See Also
 
-- [whenDomLoaded()](./whenDomLoaded()) - DOM content loaded utility
-- [defer()](./defer()) - Execute on next tick
-
-
+- [whenDomLoaded()](<./whenDomLoaded()>) - DOM content loaded utility
+- [defer()](<./defer()>) - Execute on next tick

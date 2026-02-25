@@ -51,7 +51,5 @@ setTimeout(() => auditedLog('Fourth call'), 3000); // Executes after 2000ms
 
 # See Also
 
-- [debounce()](./debounce()) - Similar function for stabilizing input
-- [sample()](./sample()) - Execute at regular intervals
-
-
+- [debounce()](<./debounce()>) - Similar function for stabilizing input
+- [sample()](<./sample()>) - Execute at regular intervals

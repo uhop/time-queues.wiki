@@ -116,5 +116,3 @@ pageWatcher.enqueue(watchStates(frameQueue, ['active']), true);
 - [ListQueue](./ListQueue) - Parent class
 - [FrameQueue](./FrameQueue) - Animation frame queue commonly used together
 - [IdleQueue](./IdleQueue) - Browser idle queue
-
-

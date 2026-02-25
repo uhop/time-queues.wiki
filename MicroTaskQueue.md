@@ -71,5 +71,3 @@ queue.clear();
 
 - [ListQueue](./ListQueue) - Concrete implementation extending this class
 - [MicroTask](./MicroTask) - Task class used by this queue
-
-

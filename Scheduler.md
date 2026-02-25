@@ -139,7 +139,5 @@ customScheduler.clear(); // Clear all tasks
 # See Also
 
 - [MicroTaskQueue](./MicroTaskQueue) - Parent class
-- [sleep()](./sleep()) - Simple delay function
+- [sleep()](<./sleep()>) - Simple delay function
 - [random-sleep](./random-sleep) - Randomized delays
-
-
