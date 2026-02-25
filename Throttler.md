@@ -48,7 +48,7 @@ const throttler = new Throttler({
 - `getLastSeen(key)`: Returns the timestamp in milliseconds when the key was last seen, or 0 if the key has never been seen.
 - `getDelay(key)`: Calculates and returns the delay in milliseconds before the key can be used again. This also updates the last seen time for the key.
 - `wait(key)`: Returns a promise that resolves after waiting for the appropriate delay for the key.
-- `vacuum()`: Removes expired keys from memory.
+- `vacuum()`: Manually removes expired keys from the last seen map.
 - `startVacuum()`: Starts the automatic vacuum process. Returns the throttler instance.
 - `stopVacuum()`: Stops the automatic vacuum process. Returns the throttler instance.
 

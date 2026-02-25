@@ -12,7 +12,7 @@ Usually `IdleQueue` is used for non-urgent background tasks that can be deferred
 
 ## Technical specifications
 
-`IdleQueue` is available as a named and default export.
+`IdleQueue` is available as a named export. The default export is `idleQueue`, a global instance of `IdleQueue`.
 
 ```js
 const queue = new IdleQueue(paused, timeoutBatchInMs, options);

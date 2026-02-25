@@ -10,7 +10,7 @@ This class is used to reject a promise when a task is canceled.
 
 - **Semantic cancellation signal**: Clearly indicates that a task was canceled on purpose.
 - **Extends `Error`**: Inherits from the built-in `Error` type, preserving standard error behavior and stack traces.
-- **Stable error message**: Uses a fixed message (`"Task was canceled"`) so callers can reliably log or display it.
+- **Default error message**: Uses `"Task was canceled"` by default, but accepts a custom message.
 - **Named error type**: Sets `name` to `"CancelTaskError"` for easier discrimination in error handling logic.
 - **Stack trace capture**: Uses `Error.captureStackTrace` (when available) to provide a clean stack trace that starts at the point of construction.
 - **Default export**: Available both as a named and default export, depending on import style.

@@ -50,7 +50,7 @@ new LimitedQueue(limit: number, paused?: boolean)
   - **Returns**: The queue
 
 - `schedule(fn)`: Schedules a microtask
-  - **Parameters**: `fn` - The function to execute. If `undefined` or `null`, the task's promise will be resolved with function's arguments. Otherwise, it is resolved with the function's return value
+  - **Parameters**: `fn` - The function to execute. If `undefined` or `null`, the task's promise will be resolved with the function's arguments. Otherwise, it is resolved with the function's return value
   - **Returns**: The task object
 
 - `clear()`: Clears the queue

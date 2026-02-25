@@ -12,7 +12,7 @@ Usually `FrameQueue` is used for animation-related tasks or operations that need
 
 ## Technical specifications
 
-`FrameQueue` is available as a named and default export.
+`FrameQueue` is available as a named export. The default export is `frameQueue`, a global instance of `FrameQueue`.
 
 ```js
 const queue = new FrameQueue(paused, batchInMs);

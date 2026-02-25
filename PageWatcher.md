@@ -12,7 +12,7 @@ Usually `PageWatcher` is used to respond to page visibility changes and optimize
 
 ## Technical specifications
 
-`PageWatcher` is available as a named and default export.
+`PageWatcher` is available as a named export. The default export is `pageWatcher`, a global instance of `PageWatcher`.
 
 ```js
 const watcher = new PageWatcher(started);

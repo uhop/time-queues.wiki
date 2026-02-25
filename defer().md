@@ -26,7 +26,7 @@ defer(fn);
 A promise-based version of `defer`. Schedules a function to be called at the next available time and returns a promise.
 
 - **Parameters**:
-  - `fn`: The function to schedule. If `null` or `undefined`, the promise resolves with `undefined`.
+  - `fn`: The function to schedule. If `null` or `undefined`, the promise resolves with an empty array (`[]`).
 - **Return Value**: Returns a `Promise` that resolves with the return value of `fn()`, or rejects if `fn()` throws.
 
 # Usage instructions
