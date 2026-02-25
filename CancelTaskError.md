@@ -61,5 +61,5 @@ try {
 
 - [MicroTask](./MicroTask) - Task class that uses CancelTaskError
 - [MicroTaskQueue](./MicroTaskQueue) - Queue that cancels tasks with this error
-- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+
 

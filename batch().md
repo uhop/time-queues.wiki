@@ -66,5 +66,5 @@ batch(mixed).then(results => {
 
 - [LimitedQueue](./LimitedQueue) - Queue with concurrency control
 - [Scheduler](./Scheduler) - Time-based task scheduling
-- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+
 

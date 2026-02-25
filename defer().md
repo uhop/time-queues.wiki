@@ -54,5 +54,5 @@ console.log(result); // 'done'
 
 - [sleep()](./sleep()) - Promise-based delay
 - [IdleQueue](./IdleQueue) - Browser idle queue (uses defer internally)
-- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+
 

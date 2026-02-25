@@ -44,5 +44,5 @@ await sleep(date);
 - [Scheduler](./Scheduler) - Time-based scheduling
 - [random-sleep](./random-sleep) - Randomized delays
 - [defer()](./defer()) - Execute on next tick
-- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+
 

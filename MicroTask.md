@@ -62,5 +62,5 @@ logTask.isCanceled; // false
 
 - [MicroTaskQueue](./MicroTaskQueue) - Queue that manages MicroTasks
 - [CancelTaskError](./CancelTaskError) - Error used when canceling tasks
-- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+
 

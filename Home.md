@@ -5,7 +5,7 @@
 
 Lightweight library for asynchronous task scheduling and concurrency control in JavaScript. Works in browsers, Node.js, Deno, and Bun.
 
-For installation, quick start, and browser notes see the [README](https://github.com/uhop/time-queues/blob/master/README.md). For copy-pasteable examples see [examples](https://github.com/uhop/time-queues/blob/master/examples/README.md).
+For installation, quick start, and browser notes see the [README](https://github.com/uhop/time-queues/blob/master/README.md).
 
 ## Component Reference
 

@@ -125,5 +125,5 @@ queue.resume();
 - [Counter](./Counter) - Task counting utility
 - [batch()](./batch()) - Alternative for batch processing
 - [Throttler](./Throttler) - Rate limiting by key
-- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+
 

@@ -48,5 +48,5 @@ debouncedLog();
 
 - [throttle()](./throttle()) - Rate limiting function
 - [audit()](./audit()) - Execute after delay
-- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+
 

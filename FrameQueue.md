@@ -101,5 +101,5 @@ customQueue.clear(); // Clear all tasks
 - [ListQueue](./ListQueue) - Parent class
 - [IdleQueue](./IdleQueue) - Browser idle queue
 - [Scheduler](./Scheduler) - Time-based scheduling
-- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+
 

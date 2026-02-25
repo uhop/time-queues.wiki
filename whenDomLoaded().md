@@ -66,5 +66,5 @@ remove(myCallback); // returns true if removed
 
 - [whenLoaded()](./whenLoaded()) - Similar utility for full page load
 - [defer()](./defer()) - Execute callbacks in the next tick
-- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+
 

@@ -104,5 +104,5 @@ apiThrottler.startVacuum(); // Restart automatic cleanup
 - [throttle()](./throttle()) - Simple function-level throttling
 - [LimitedQueue](./LimitedQueue) - Queue with concurrency control
 - [Scheduler](./Scheduler) - Time-based scheduling
-- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+
 

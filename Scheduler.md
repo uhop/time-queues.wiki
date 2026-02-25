@@ -141,5 +141,5 @@ customScheduler.clear(); // Clear all tasks
 - [MicroTaskQueue](./MicroTaskQueue) - Parent class
 - [sleep()](./sleep()) - Simple delay function
 - [random-sleep](./random-sleep) - Randomized delays
-- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+
 

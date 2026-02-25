@@ -52,5 +52,5 @@ setTimeout(() => throttledLog('Fourth call'), 3000); // Executes
 - [debounce()](./debounce()) - Delay until input stabilizes
 - [Throttler](./Throttler) - Key-based rate limiting
 - [sample()](./sample()) - Execute at regular intervals
-- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+
 

@@ -48,5 +48,5 @@ sampledLog(); // Subsequent calls within 1000ms will be ignored
 - [throttle()](./throttle()) - Rate limiting function
 - [audit()](./audit()) - Execute after delay
 - [Scheduler](./Scheduler) - Time-based scheduling
-- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+
 

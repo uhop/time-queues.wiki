@@ -53,5 +53,5 @@ setTimeout(() => auditedLog('Fourth call'), 3000); // Executes after 2000ms
 
 - [debounce()](./debounce()) - Similar function for stabilizing input
 - [sample()](./sample()) - Execute at regular intervals
-- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+
 

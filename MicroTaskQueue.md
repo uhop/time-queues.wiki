@@ -71,5 +71,5 @@ queue.clear();
 
 - [ListQueue](./ListQueue) - Concrete implementation extending this class
 - [MicroTask](./MicroTask) - Task class used by this queue
-- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+
 

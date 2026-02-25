@@ -119,5 +119,5 @@ await randomSleep(5000); // Waits 0-5000ms
 - [random-dist](./random-dist) - Random number distributions used internally
 - [sleep()](./sleep()) - Simple delay function
 - [Scheduler](./Scheduler) - Time-based scheduling
-- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+
 

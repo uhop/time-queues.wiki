@@ -66,5 +66,5 @@ remove(myCallback); // returns true if removed
 
 - [whenDomLoaded()](./whenDomLoaded()) - DOM content loaded utility
 - [defer()](./defer()) - Execute on next tick
-- [Examples](https://github.com/uhop/time-queues/blob/master/examples/README.md) - Usage examples
+
 
