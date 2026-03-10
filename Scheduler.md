@@ -80,7 +80,7 @@ void Task;
   - `time`: The time in milliseconds (Unix timestamp) when the task is scheduled to run.
 - `scheduler`: A global instance of `Scheduler`.
   - It is available as the default export.
-- `repeat(fn, delay)`: A function that creates a repeatable task by scheduling `fn` to run every `delay` milliseconds. Returns a function that can be passed to `enqueue()`.
+- `repeat(fn, delay)`: A function that creates a repeatable task by scheduling `fn` to run every `delay` milliseconds. Returns a function that can be passed to `enqueue()`. The repeat cycle stops when `task.isCanceled` is set to `true` (e.g., via `dequeue()`).
 
 ## Usage instructions
 

@@ -78,5 +78,5 @@ If you encounter other issues, verify that you are not manipulating the counter 
 
 # See Also
 
-- [LimitedQueue](./LimitedQueue) - Queue using Counter for concurrency control
+- [LimitedQueue](./LimitedQueue) - Queue with concurrency control
 - [Retainer](./Retainer) - Resource lifecycle management
