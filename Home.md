@@ -50,6 +50,10 @@ For installation, quick start, and browser notes see the [README](https://github
 - [whenDomLoaded()](<./whenDomLoaded()>) &mdash; run code when DOM is ready
 - [whenLoaded()](<./whenLoaded()>) &mdash; run code when page is fully loaded
 
+## Release Notes
+
+- [Release notes](./Release-notes) &mdash; version history and changelog
+
 ## For Contributors & AI Agents
 
 - [AGENTS.md](https://github.com/uhop/time-queues/blob/master/AGENTS.md) &mdash; project conventions for contributors and AI coding assistants
