@@ -40,13 +40,12 @@ const retainer = new Retainer({
 - `destroy`: The function used to destroy the resource.
 - `retentionPeriod`: The time in milliseconds to retain the resource after the last reference is released.
 - `counter`: The number of active references to the resource.
-- `handle`: The timeout handle used for delayed destruction, or `null` if no timeout is active.
-- `value`: The retained resource, or `null` if no resource is currently retained.
+- `value` (read-only): The retained resource, or `null` if no resource is currently retained. Managed internally — do not assign.
 
 ### Instance methods
 
-- `async get()`: Retrieves the retained resource, creating it if necessary. Increments the reference counter. Returns a promise that resolves to the resource.
-- `async release(immediately)`: Decrements the reference counter and schedules the resource for destruction if the counter reaches zero. If `immediately` is true, the resource is destroyed immediately instead of after the retention period. Returns a promise that resolves to the retainer instance.
+- `async get()`: Retrieves the retained resource, creating it if necessary. Increments the reference counter. Returns a promise that resolves to the resource. **Concurrent-safe**: multiple `get()` calls made before the first `create()` resolves all share the same in-flight promise — `create()` runs at most once per zero-counter interval.
+- `async release(immediately)`: Decrements the reference counter and schedules the resource for destruction if the counter reaches zero. If `immediately` is true, the resource is destroyed immediately instead of after the retention period. Returns a promise that resolves to the retainer instance. Errors thrown by `destroy()` propagate from `release(true)` (you can `await` and `catch`); in the deferred path they surface as standard unhandled rejection events.
 
 ## Usage instructions
 

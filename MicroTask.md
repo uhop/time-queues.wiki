@@ -28,14 +28,18 @@ const task = new MicroTask(fn);
 - `fn`: The function to be executed later. It will be called with queue-specific arguments, and its return value will be ignored by `enqueue()`,
   but it can be used by `schedule()` to resolve the task's promise.
 - `isCanceled`: A boolean indicating whether the task has been canceled.
-- `promise`: A promise that can be resolved when the task is executed or `null`.
+
+### Instance getters
+
+- `promise`: A promise that resolves when the task is executed, or `null` if `makePromise()` hasn't been called yet.
 - `settled`: A boolean indicating whether the task has been settled (resolved or rejected).
+- `cancelError`: The error supplied to the first `cancel(error)` call, or `null`. Useful for inspecting why a non-promised task was canceled when there's no rejection to carry the cause.
 
 ### Instance methods
 
-- `makePromise()`: Creates a promise that can be resolved when the task is executed. Returns the task instance.
-- `resolve(value)`: Resolves the task's promise with the specified value. Returns the task instance.
-- `cancel(error)`: Cancels the task, preventing it from being executed. Returns the task instance. It is a no-op if the task has already been executed, canceled, or has no promise. If an error is provided, it will be used as the cause of the cancellation.
+- `makePromise()`: Creates the promise lazily. Idempotent — repeat calls return `this` without changing state. If `cancel()` was called before `makePromise()`, the freshly-created promise is settled immediately as a `CancelTaskError` rejection, carrying any stored `cancelError` as `cause`. Returns the task instance.
+- `resolve(value)`: Resolves the task's promise with the specified value. Returns the task instance. **Throws** if `makePromise()` hasn't been called — without a promise to resolve, the value would be silently dropped (and any later `await task.makePromise().promise` would hang).
+- `cancel(error)`: Cancels the task. Always sets `isCanceled = true` so queues skip the task. If `makePromise()` has been called, also rejects the promise with a `CancelTaskError`. The first `error` passed is stored on the instance and accessible via `cancelError`; if `cancel(error)` runs before `makePromise()`, the stored error is replayed when the promise is later created. Returns the task instance.
 
 # Usage instructions
 
@@ -56,7 +60,8 @@ logTask.isCanceled; // false
 
 - **Function Not Executing**: Ensure that the function passed to `MicroTask` is defined and can be executed without errors.
 - **Microtask Queue Issues**: If tasks are not executing as expected, ensure that the microtask queue is being processed correctly in your environment.
-- **Promise Not Resolving**: Make sure `makePromise()` is called before trying to resolve the task.
+- **`resolve()` throws**: Call `makePromise()` first, or use `schedule()` (which makes the promise eagerly).
+- **`cancel(error)` reason lost**: If you cancel a task without a promise and inspect later, read `task.cancelError`. If you call `makePromise()` after cancellation, the stored error is replayed as `cause` on the rejection automatically.
 
 # See Also
 

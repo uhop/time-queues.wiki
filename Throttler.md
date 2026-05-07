@@ -2,9 +2,11 @@
 
 _Since version 1.1.0._
 
-`Throttler` is a utility class that limits the rate at which operations can be performed based on a key. It ensures that operations with the same key are spaced out by a minimum time interval, preventing excessive resource usage and rate limiting issues.
+`Throttler` is a utility class that paces operations based on a key. Despite the name, this is **rate-limiting / pacing**, not classical "drop excess" throttle. `Throttler` does not execute functions; it exposes `wait(key)` and the caller decides what to do once awaited. Because there is nothing for `Throttler` to drop, every call is honored — N rapid calls produce delays roughly `0, throttleTimeout, 2*throttleTimeout, …`, spacing the work out across time.
 
-Usually `Throttler` is used to control the frequency of API calls, database operations, or any resource-intensive tasks that need to be limited to prevent overloading systems or hitting rate limits.
+Use it when you need every operation to run but no faster than `throttleTimeout` apart per key — outbound API calls under a vendor rate cap, sequential database operations, anything where dropping a request is unacceptable.
+
+If you want React/Lodash-style "fire-leading-edge-only-then-drop" semantics, wrap your callback with [throttle()](<./throttle()>) instead.
 
 ## Key features
 
@@ -37,7 +39,7 @@ const throttler = new Throttler({
 - `throttleTimeout`: The minimum time in milliseconds between operations with the same key.
 - `neverSeenTimeout`: The delay in milliseconds for keys that have never been seen before.
 - `vacuumPeriod`: The interval in milliseconds at which expired keys are removed from memory.
-- `lastSeen`: A `Map` tracking last seen times per key.
+- `lastSeen`: A `Map<unknown, number>` tracking the next-slot timestamp per key. The stored value is "when the next call's slot opens," not "when the last call fired" — calls extend the queue forward by `throttleTimeout`.
 
 ### Instance getters
 
@@ -45,10 +47,10 @@ const throttler = new Throttler({
 
 ### Instance methods
 
-- `getLastSeen(key)`: Returns the timestamp in milliseconds when the key was last seen, or 0 if the key has never been seen.
-- `getDelay(key)`: Calculates and returns the delay in milliseconds before the key can be used again. This also updates the last seen time for the key.
-- `wait(key)`: Returns a promise that resolves after waiting for the appropriate delay for the key.
-- `vacuum()`: Manually removes expired keys from the last seen map.
+- `getLastSeen(key)`: Returns the next-slot timestamp for the key in milliseconds (or 0 if the key has never been seen). Note this is the projected-forward slot time, not the last-fire time.
+- `getDelay(key)`: Reserves the next slot for the key and returns the delay in milliseconds before that slot opens. **Each call extends the per-key queue**: stored state advances by the returned delay, so the next call for the same key waits at least `throttleTimeout` past the slot just allocated.
+- `wait(key)`: Returns a promise that resolves when this caller's slot for `key` opens. Internally calls `getDelay(key)` and sleeps. Every call is queued; none are dropped.
+- `vacuum()`: Manually removes expired keys from the last-seen map.
 - `startVacuum()`: Starts the automatic vacuum process. Returns the throttler instance.
 - `stopVacuum()`: Stops the automatic vacuum process. Returns the throttler instance.
 

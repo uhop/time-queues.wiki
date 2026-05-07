@@ -39,7 +39,9 @@ void Task;
 
 - `paused`: A boolean indicating whether the queue is currently paused (inherited from `MicroTaskQueue`).
 - `tolerance`: The tolerance in milliseconds for comparing task execution times.
+- `queue`: The underlying `MinHeap<Task>` ordered by `time`. Exposed for diagnostics; do not mutate directly.
 - `stopQueue`: A function or `null` that is used to stop the queue when paused.
+- `onError`: An optional callback invoked when a scheduled `task.fn` throws. Signature: `(error, task) => void`. If unset (default `null`), exceptions are surfaced via `Promise.reject(error)` so they fire the standard unhandled-rejection channel. Either way, the scheduler loop continues running — a single throwing task never stalls the rest.
 
 ### Instance getters
 
@@ -58,6 +60,7 @@ void Task;
 - `clear()`: Clears all tasks from the scheduler. Returns the scheduler instance.
   - `task.cancel()` is called for all tasks in the scheduler.
 - `startQueue()`: Internal method that starts the timer for the next task.
+- `processTasks()`: Internal callback invoked by the scheduler's `setTimeout`. Pulls due tasks off the heap and runs each `task.fn`. Catches per-task exceptions and routes them through `onError` (or unhandled-rejection if `onError` is unset) so one failing task doesn't stop the loop.
 
 `fn` is a function that will be executed when the task is scheduled:
 
@@ -127,6 +130,14 @@ customScheduler.enqueue(({task, scheduler}) => {
 customScheduler.pause(); // Pause the scheduler
 customScheduler.resume(); // Resume the scheduler
 customScheduler.clear(); // Clear all tasks
+
+// Optional: capture exceptions thrown by scheduled tasks
+customScheduler.onError = (error, task) => {
+  console.error('scheduled task failed', error, task);
+};
+customScheduler.enqueue(() => {
+  throw new Error('boom'); // routed to onError; the loop keeps running
+}, 100);
 ```
 
 # Troubleshooting
