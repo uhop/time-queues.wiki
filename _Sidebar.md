@@ -23,6 +23,7 @@
 - [sample()](<sample()>)
 - [audit()](<audit()>)
 - [batch()](<batch()>)
+- [waitFor()](<waitFor()>)
 
 **Supporting Classes**
 
@@ -46,6 +47,10 @@
 
 - [whenDomLoaded()](<whenDomLoaded()>)
 - [whenLoaded()](<whenLoaded()>)
+
+**Cookbook**
+
+- [Testing race conditions](./Cookbook:-Testing-race-conditions)
 
 ---
 

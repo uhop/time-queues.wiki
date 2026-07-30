@@ -35,6 +35,7 @@ For installation, quick start, and browser notes see the [README](https://github
 - [sample()](<./sample()>) &mdash; sample at regular intervals
 - [audit()](<./audit()>) &mdash; collect then execute after delay
 - [batch()](<./batch()>) &mdash; run async ops with concurrency limit
+- [waitFor()](<./waitFor()>) &mdash; poll a condition until it turns truthy
 
 ## Supporting Classes
 
@@ -58,6 +59,10 @@ For installation, quick start, and browser notes see the [README](https://github
 
 - [whenDomLoaded()](<./whenDomLoaded()>) &mdash; run code when DOM is ready
 - [whenLoaded()](<./whenLoaded()>) &mdash; run code when page is fully loaded
+
+## Cookbook
+
+- [Testing race conditions](./Cookbook:-Testing-race-conditions) &mdash; property-based race testing of queues with fast-check
 
 ## Release Notes
 
