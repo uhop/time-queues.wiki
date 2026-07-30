@@ -1,5 +1,24 @@
 # Release Notes
 
+## 1.5.0
+
+New **`waitFor()`** — a bounded condition poller: polls a sync/async predicate until it turns truthy, with an optional `timeout`, a configurable `interval` (default: 50ms), and `AbortSignal` support. Test infrastructure expanded on two fronts: **automated browser tests** (Playwright: Chromium + Firefox + WebKit) covering the DOM-driven paths, and **race-condition property tests** (fast-check) for the concurrency primitives.
+
+### New API surface
+
+- **`waitFor(predicate, {timeout, interval, signal})`** (`time-queues/wait-for.js`, also on the barrel): resolves with the first truthy predicate result; the predicate may return a promise; checks never overlap — the next poll is scheduled only after the previous check settles. `timeout` rejects with a plain `Error`; `signal` rejects with `signal.reason`; predicate errors propagate. See [waitFor()](<./waitFor()>).
+
+### Testing
+
+- **Browser suites** under `tests/browser/` run via `tape-six-playwright` (`npm run test:browser`; `test:browser:all` fans out to Chromium + Firefox + WebKit) — PageWatcher lifecycle transitions, FrameQueue frame semantics, IdleQueue deadlines, and whenLoaded/whenDomLoaded including the `remove(fn)` regression case that motivated the effort. WebKit records a skip for IdleQueue (no `requestIdleCallback`). An advisory CI workflow runs the suite on pushes to `main`.
+- **Race-condition properties** under `tests/test-race-*.js` via `tape-six-fast-check` + `fast-check`: LimitedQueue's concurrency cap, FIFO start order, and idle detection, plus `batch()` ordering and rejection propagation, verified under arbitrary task interleavings. Recipe: [Testing race conditions](./Cookbook:-Testing-race-conditions).
+
+### Housekeeping
+
+- Fixed a `js-check` TS2810 regression in `LimitedQueue.waitForIdle` surfaced by a dependency bump.
+- Fleet-conventions audit: revived the PR CI trigger (dead since the `master`→`main` default-branch rename), workflow-level least-privilege permissions, retired legacy AI-assistant mirror files, wiki navigation sidebar + search index.
+- Dependencies updated to latest; `engines.node` dropped — the library feature-detects, so there is no technical Node floor.
+
 ## 1.4.0
 
 Bare `import 'time-queues'` now works at runtime — added an `index.js` barrel and a `"."` entry in `package.json#exports`. New **`Scheduler.onError`** hook and **`MicroTask.cancelError`** for richer task lifecycle control. Several user-observable bug fixes. Adopted **`js-check`** (dual-tsconfig pattern) for unused-vars / undeclared-refs / control-flow checks without ESLint's transitive-dep cost.

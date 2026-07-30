@@ -882,9 +882,9 @@
       "id": 109,
       "page": "Release-notes",
       "title": "Release Notes",
-      "heading": "1.4.0",
-      "anchor": "140",
-      "text": "Bare import 'time-queues' now works at runtime — added an index.js barrel and a \".\" entry in package.json#exports. New Scheduler.onError hook and MicroTask.cancelError for richer task lifecycle control. Several user-observable bug fixes. Adopted js-check (dual-tsconfig pattern) for unused-vars / undeclared-refs / control-flow checks without ESLint's transitive-dep cost."
+      "heading": "1.5.0",
+      "anchor": "150",
+      "text": "New waitFor() — a bounded condition poller: polls a sync/async predicate until it turns truthy, with an optional timeout, a configurable interval (default: 50ms), and AbortSignal support. Test infrastructure expanded on two fronts: automated browser tests (Playwright: Chromium + Firefox + WebKit) covering the DOM-driven paths, and race-condition property tests (fast-check) for the concurrency primitives."
     },
     {
       "id": 110,
@@ -892,10 +892,42 @@
       "title": "Release Notes",
       "heading": "New API surface",
       "anchor": "new-api-surface",
-      "text": "Bare imports: import as pkg from 'time-queues'; (or import {sleep, Scheduler, ...} from 'time-queues';) now resolves at runtime. Subpath imports (time-queues/sleep.js etc.) continue to work unchanged. Scheduler.onError: optional callback (error, task) => void invoked when a scheduled task.fn throws. Default null; if unset, exceptions surface via unhandled rejection. Either way, the scheduler loop continues — one failing task no longer stalls the rest. MicroTask.cancelError: read-only getter exposing the error supplied to the first cancel(error) call, or null. Useful for inspecting why a non-promised task was canceled. MicroTask cancel/resolve hardening: resolve() now throws if called before makePromise() (was a silent no-op that hung subscribers). cancel(error) stores the error and replays it on a later makePromise() — the freshly-created promise settles immediately as CancelTaskError(cause: error)."
+      "text": "waitFor(predicate, {timeout, interval, signal}) (time-queues/wait-for.js, also on the barrel): resolves with the first truthy predicate result; the predicate may return a promise; checks never overlap — the next poll is scheduled only after the previous check settles. timeout rejects with a plain Error; signal rejects with signal.reason; predicate errors propagate. See waitFor()>)."
     },
     {
       "id": 111,
+      "page": "Release-notes",
+      "title": "Release Notes",
+      "heading": "Testing",
+      "anchor": "testing",
+      "text": "Browser suites under tests/browser/ run via tape-six-playwright (npm run test:browser; test:browser:all fans out to Chromium + Firefox + WebKit) — PageWatcher lifecycle transitions, FrameQueue frame semantics, IdleQueue deadlines, and whenLoaded/whenDomLoaded including the remove(fn) regression case that motivated the effort. WebKit records a skip for IdleQueue (no requestIdleCallback). An advisory CI workflow runs the suite on pushes to main. Race-condition properties under tests/test-race-.js via tape-six-fast-check + fast-check: LimitedQueue's concurrency cap, FIFO start order, and idle detection, plus batch() ordering and rejection propagation, verified under arbitrary task interleavings. Recipe: Testing race conditions."
+    },
+    {
+      "id": 112,
+      "page": "Release-notes",
+      "title": "Release Notes",
+      "heading": "Housekeeping",
+      "anchor": "housekeeping",
+      "text": "Fixed a js-check TS2810 regression in LimitedQueue.waitForIdle surfaced by a dependency bump. Fleet-conventions audit: revived the PR CI trigger (dead since the master→main default-branch rename), workflow-level least-privilege permissions, retired legacy AI-assistant mirror files, wiki navigation sidebar + search index. Dependencies updated to latest; engines.node dropped — the library feature-detects, so there is no technical Node floor."
+    },
+    {
+      "id": 113,
+      "page": "Release-notes",
+      "title": "Release Notes",
+      "heading": "1.4.0",
+      "anchor": "140",
+      "text": "Bare import 'time-queues' now works at runtime — added an index.js barrel and a \".\" entry in package.json#exports. New Scheduler.onError hook and MicroTask.cancelError for richer task lifecycle control. Several user-observable bug fixes. Adopted js-check (dual-tsconfig pattern) for unused-vars / undeclared-refs / control-flow checks without ESLint's transitive-dep cost."
+    },
+    {
+      "id": 114,
+      "page": "Release-notes",
+      "title": "Release Notes",
+      "heading": "New API surface",
+      "anchor": "new-api-surface-1",
+      "text": "Bare imports: import as pkg from 'time-queues'; (or import {sleep, Scheduler, ...} from 'time-queues';) now resolves at runtime. Subpath imports (time-queues/sleep.js etc.) continue to work unchanged. Scheduler.onError: optional callback (error, task) => void invoked when a scheduled task.fn throws. Default null; if unset, exceptions surface via unhandled rejection. Either way, the scheduler loop continues — one failing task no longer stalls the rest. MicroTask.cancelError: read-only getter exposing the error supplied to the first cancel(error) call, or null. Useful for inspecting why a non-promised task was canceled. MicroTask cancel/resolve hardening: resolve() now throws if called before makePromise() (was a silent no-op that hung subscribers). cancel(error) stores the error and replays it on a later makePromise() — the freshly-created promise settles immediately as CancelTaskError(cause: error)."
+    },
+    {
+      "id": 115,
       "page": "Release-notes",
       "title": "Release Notes",
       "heading": "Bug fixes",
@@ -903,7 +935,7 @@
       "text": "whenLoaded.remove(fn) and whenDomLoaded.remove(fn): actual list-toolkit method is getNodeIterator, not getNodeIterable — both functions previously crashed at runtime. Scheduler.repeat(0): no longer infinite-loops the scheduler. Next-delay computation clamps to ≥1ms. PageWatcher: can be safely imported in Node now. The module-level singleton's getState() previously crashed with ReferenceError: document is not defined outside DOM. Retainer.get() race: concurrent get() calls before the first create() resolves now share the same in-flight promise — create() runs at most once per zero-counter interval. Retainer.release(): deferred destroy errors no longer silently swallowed; surface as standard unhandled rejection events (consistent with the immediately path). random-dist.normal() skewness: skew-normal computation now uses two N(0,1) samples (the second from Box-Muller's sin arm) instead of mixing the uniform v. The previous output didn't correspond to a recognized statistical distribution."
     },
     {
-      "id": 112,
+      "id": 116,
       "page": "Release-notes",
       "title": "Release Notes",
       "heading": "Tooling",
@@ -911,7 +943,7 @@
       "text": "js-check adopted via tsconfig.check.json + npm run js-check script (also wired into CI). 30 → 0 errors after fixing the typo bugs and tightening sidecars. Fleet alignment: HTTPS submodule URLs, CI Node matrix [22, 24, 26], engines.node: \">=22\", paired .claude/commands/ workflow files, tuned .github/dependabot.yml (grouped + versioning-strategy: increase-if-necessary). JSDoc stripped from .js source files; // @ts-self-types directives in place. .d.ts is the sole source of truth for types + docs."
     },
     {
-      "id": 113,
+      "id": 117,
       "page": "Release-notes",
       "title": "Release Notes",
       "heading": ".d.ts tightening",
@@ -919,7 +951,7 @@
       "text": "ListQueue.list: List and Scheduler.queue: MinHeap fields now declared (instance fields visible to consumers). Retainer.value is now readonly. Counter.notify() method declared (called by setter / increment / decrement / advance — and by user when mutating count directly). processTasks() declared on FrameQueue, IdleQueue, Scheduler (the timer callbacks). Internal handles privatized (Throttler.#handle, Retainer.#handle, Retainer.#creating). LimitedQueue.wrap static helper → module-private function. MicroTaskQueue.returnArgs static → module-private."
     },
     {
-      "id": 114,
+      "id": 118,
       "page": "Release-notes",
       "title": "Release Notes",
       "heading": "Refactor",
@@ -927,7 +959,7 @@
       "text": "Hoisted drainBatch(batchMs, taskContext) helper to ListQueue; FrameQueue and IdleQueue share it (-32 lines across the two subclasses). MicroTaskQueue.schedule() argument shadowing cleaned up (outer scheduleArgs, inner invocationArgs)."
     },
     {
-      "id": 115,
+      "id": 119,
       "page": "Release-notes",
       "title": "Release Notes",
       "heading": "Tests",
@@ -935,7 +967,7 @@
       "text": "103 → 112 tests; 668 → 733 asserts cross-runtime (Node, Bun, Deno). New tests for: bare-import barrel surface, Counter.notify() direct-mutation flow, Retainer concurrent gets, Scheduler.repeat(0) clamp, Scheduler onError handling, MicroTask resolve/cancel error paths."
     },
     {
-      "id": 116,
+      "id": 120,
       "page": "Release-notes",
       "title": "Release Notes",
       "heading": "Documentation",
@@ -943,7 +975,7 @@
       "text": "Wiki: refreshed Scheduler, MicroTask, Retainer, Throttler pages for the new API surface and the pacing-vs-throttle reframing on Throttler (rate-limiting / pacing semantics, not classical throttle — every call is honored, none are dropped). ARCHITECTURE.md: updated for new structures and helpers. llms.txt / llms-full.txt: regenerated against current API."
     },
     {
-      "id": 117,
+      "id": 121,
       "page": "Release-notes",
       "title": "Release Notes",
       "heading": "1.3.2",
@@ -951,7 +983,7 @@
       "text": "Bug fixes, improved TypeScript declarations, expanded test coverage, and documentation corrections."
     },
     {
-      "id": 118,
+      "id": 122,
       "page": "Release-notes",
       "title": "Release Notes",
       "heading": "Bug fixes",
@@ -959,7 +991,7 @@
       "text": "Scheduler: processTasks() now skips canceled tasks instead of executing them. Scheduler: dequeue() guards against already-removed tasks. Scheduler: repeat() stops re-enqueueing when task.isCanceled is set. LimitedQueue: Constructor now validates the limit parameter (applies Math.max(1, limit)). PageWatcher: pause() no longer calls dead super.pause() path; event listeners are removed correctly. PageWatcher: clear() now cancels tasks like ListQueue does. Retainer: release() wraps destroy() in try/catch to prevent unhandled rejections."
     },
     {
-      "id": 119,
+      "id": 123,
       "page": "Release-notes",
       "title": "Release Notes",
       "heading": "TypeScript declarations",
@@ -967,7 +999,7 @@
       "text": "LimitedQueue.d.ts: enqueue and schedule callbacks now correctly include {task, queue} argument. Various .d.ts files refined for accuracy: Scheduler, FrameQueue, IdleQueue, ListQueue, MicroTask, MicroTaskQueue, PageWatcher, Throttler, Counter, index, random-dist, random-sleep."
     },
     {
-      "id": 120,
+      "id": 124,
       "page": "Release-notes",
       "title": "Release Notes",
       "heading": "Tests",
@@ -975,7 +1007,7 @@
       "text": "Added CommonJS test (test-cjs.cjs). Added many new unit tests for Counter, LimitedQueue, ListQueue, Retainer, Scheduler, Throttler, random-dist. Added TypeScript typing tests for CancelTaskError, MicroTask, LimitedQueue, and browser types."
     },
     {
-      "id": 121,
+      "id": 125,
       "page": "Release-notes",
       "title": "Release Notes",
       "heading": "Documentation",
@@ -983,7 +1015,7 @@
       "text": "Fixed ARCHITECTURE.md: corrected whenDomLoaded/whenLoaded export descriptions, fixed GitHub URLs. Fixed wiki/whenLoaded().md: corrected description (page load, not DOM load). Fixed wiki/Counter.md: removed incorrect LimitedQueue/Counter association. Updated wiki/Scheduler.md: documented repeat() cancellation behavior. Updated file layout in AGENTS.md and rule files to include .mjs/.cjs test patterns."
     },
     {
-      "id": 122,
+      "id": 126,
       "page": "Retainer",
       "title": "Description",
       "heading": "Description",
@@ -991,7 +1023,7 @@
       "text": "Since version 1.1.0. Retainer is a utility class designed to manage the lifecycle of expensive resources. It creates resources on demand, keeps them alive while they're being used, and automatically destroys them after a specified retention period when they're no longer needed. This pattern is particularly useful for optimizing resource usage in applications that need to balance performance with memory efficiency."
     },
     {
-      "id": 123,
+      "id": 127,
       "page": "Retainer",
       "title": "Description",
       "heading": "Key features",
@@ -999,7 +1031,7 @@
       "text": "Resource Lifecycle Management: Automatically handles creation and destruction of resources. Reference Counting: Tracks the number of active references to a resource. Delayed Cleanup: Retains resources for a configurable period after the last reference is released. Async Support: Works with asynchronous resource creation and destruction operations."
     },
     {
-      "id": 124,
+      "id": 128,
       "page": "Retainer",
       "title": "Description",
       "heading": "Technical specifications",
@@ -1007,7 +1039,7 @@
       "text": "Retainer is available as a named and default export. const retainer = new Retainer({ create: async () => { / create and return a resource / }, destroy: async resource => { / clean up the resource / }, retentionPeriod: 1000 // milliseconds });"
     },
     {
-      "id": 125,
+      "id": 129,
       "page": "Retainer",
       "title": "Description",
       "heading": "Constructor parameters",
@@ -1015,7 +1047,7 @@
       "text": "options: An object containing the following properties: create: A function that returns a Promise resolving to the created resource. destroy: A function that takes the resource and returns a Promise that resolves when the resource is destroyed. retentionPeriod: The time in milliseconds to retain the resource after the last reference is released. Default is 1000ms (1 second)."
     },
     {
-      "id": 126,
+      "id": 130,
       "page": "Retainer",
       "title": "Description",
       "heading": "Instance properties",
@@ -1023,7 +1055,7 @@
       "text": "create: The function used to create the resource. destroy: The function used to destroy the resource. retentionPeriod: The time in milliseconds to retain the resource after the last reference is released. counter: The number of active references to the resource. value (read-only): The retained resource, or null if no resource is currently retained. Managed internally — do not assign."
     },
     {
-      "id": 127,
+      "id": 131,
       "page": "Retainer",
       "title": "Description",
       "heading": "Instance methods",
@@ -1031,7 +1063,7 @@
       "text": "async get(): Retrieves the retained resource, creating it if necessary. Increments the reference counter. Returns a promise that resolves to the resource. Concurrent-safe: multiple get() calls made before the first create() resolves all share the same in-flight promise — create() runs at most once per zero-counter interval. async release(immediately): Decrements the reference counter and schedules the resource for destruction if the counter reaches zero. If immediately is true, the resource is destroyed immediately instead of after the retention period. Returns a promise that resolves to the retainer instance. Errors thrown by destroy() propagate from release(true) (you can await and catch); in the deferred path they surface as standard unhandled rejection events."
     },
     {
-      "id": 128,
+      "id": 132,
       "page": "Retainer",
       "title": "Description",
       "heading": "Usage instructions",
@@ -1039,7 +1071,7 @@
       "text": "To use the Retainer class, import it into your project and create an instance with appropriate creation and destruction functions: import Retainer from 'time-queues/Retainer.js'; // Example: Managing a database connection const dbConnectionRetainer = new Retainer({ create: async () => { console.log('Creating database connection'); return await openDatabaseConnection(); }, destroy: async connection => { console.log('Closing database connection'); await connection.close(); }, retentionPeriod: 5000 // Keep the connection for 5 seconds after last use }); // Using the resource async function performDatabaseOperation() { const connection = await dbConnectionRetainer.get(); try { // Use the connection... await connection.query('SELECT FROM users'); } finally { // Release the connection when done await dbConnectionRetainer.release(); } } // Multiple functions can use the same resource async function performMultipleOperations() { // These operations will share the same connection await performDatabaseOperation(); await performDatabaseOperation(); // The connection will be closed 5 seconds after the last operation completes }"
     },
     {
-      "id": 129,
+      "id": 133,
       "page": "Retainer",
       "title": "Description",
       "heading": "Troubleshooting",
@@ -1047,7 +1079,7 @@
       "text": "Resource Not Being Created: Ensure that the create function is correctly implemented and returns a Promise that resolves to the resource. Resource Not Being Destroyed: Check that the destroy function is correctly implemented and properly cleans up the resource. Memory Leaks: If you're experiencing memory leaks, ensure that all calls to get() are paired with calls to release(). Consider using try/finally blocks to ensure resources are released even if errors occur. Resource Being Destroyed Too Early: Increase the retentionPeriod if the resource is being destroyed before you're done with it. Resource Not Being Destroyed: If the resource isn't being destroyed when expected, check if all references have been released by ensuring that the number of release() calls matches the number of get() calls."
     },
     {
-      "id": 130,
+      "id": 134,
       "page": "Retainer",
       "title": "Description",
       "heading": "See Also",
@@ -1055,7 +1087,7 @@
       "text": "Counter - Task counting utility LimitedQueue - Queue with concurrency control"
     },
     {
-      "id": 131,
+      "id": 135,
       "page": "Scheduler",
       "title": "Description",
       "heading": "Description",
@@ -1063,7 +1095,7 @@
       "text": "Scheduler is a specialized queue that extends MicroTaskQueue and provides functionality for scheduling tasks to be executed at a specific time or after a delay. It uses a min-heap data structure to efficiently manage and execute tasks in chronological order. Usually Scheduler is used for time-based operations such as delayed execution, timeouts, intervals, and scheduling tasks to run at specific times."
     },
     {
-      "id": 132,
+      "id": 136,
       "page": "Scheduler",
       "title": "Description",
       "heading": "Key features",
@@ -1071,7 +1103,7 @@
       "text": "Time-Based Execution: Schedule tasks to run after a specific delay or at a specific time. Efficient Task Management: Uses a min-heap data structure to efficiently manage tasks by execution time. Pause and Resume: Control the execution of scheduled tasks. Promise-Based API: Provides a promise-based interface for scheduling tasks. Repeatable Tasks: Support for creating tasks that repeat at regular intervals."
     },
     {
-      "id": 133,
+      "id": 137,
       "page": "Scheduler",
       "title": "Description",
       "heading": "Technical specifications",
@@ -1079,7 +1111,7 @@
       "text": "Scheduler is available as a named export. const scheduler = new Scheduler(paused, tolerance); // scheduler is a global instance of Scheduler: // const scheduler = new Scheduler(); void scheduler; // Create a repeating task: const repeatingFn = repeat(fn, delay); // Task is derived from MicroTask and used by Scheduler void Task;"
     },
     {
-      "id": 134,
+      "id": 138,
       "page": "Scheduler",
       "title": "Description",
       "heading": "Constructor parameters",
@@ -1087,7 +1119,7 @@
       "text": "paused: A boolean indicating whether the scheduler should start in a paused state. tolerance: An optional number specifying the tolerance in milliseconds for comparing task execution times. Default is 4ms."
     },
     {
-      "id": 135,
+      "id": 139,
       "page": "Scheduler",
       "title": "Description",
       "heading": "Instance properties",
@@ -1095,7 +1127,7 @@
       "text": "paused: A boolean indicating whether the queue is currently paused (inherited from MicroTaskQueue). tolerance: The tolerance in milliseconds for comparing task execution times. queue: The underlying MinHeap ordered by time. Exposed for diagnostics; do not mutate directly. stopQueue: A function or null that is used to stop the queue when paused. onError: An optional callback invoked when a scheduled task.fn throws. Signature: (error, task) => void. If unset (default null), exceptions are surfaced via Promise.reject(error) so they fire the standard unhandled-rejection channel. Either way, the scheduler loop continues running — a single throwing task never stalls the rest."
     },
     {
-      "id": 136,
+      "id": 140,
       "page": "Scheduler",
       "title": "Description",
       "heading": "Instance getters",
@@ -1103,7 +1135,7 @@
       "text": "isEmpty: A boolean indicating whether the scheduler has any pending tasks. nextTime: The timestamp of the next scheduled task, or Infinity if the scheduler is empty."
     },
     {
-      "id": 137,
+      "id": 141,
       "page": "Scheduler",
       "title": "Description",
       "heading": "Instance methods",
@@ -1111,7 +1143,7 @@
       "text": "pause(): Pauses the scheduler, preventing tasks from being executed. Returns the scheduler instance. resume(): Resumes the scheduler, allowing tasks to be executed. Returns the scheduler instance. enqueue(fn, delay): Adds a new task to be executed after the specified delay or at the specified time. Returns the task instance. dequeue(task): Removes a task from the scheduler. Returns the scheduler instance. task.cancel() is called when the task is removed from the scheduler. schedule(fn, delay): Adds a new task to be executed after the specified delay or at the specified time. Returns the task instance with a non-null promise property that resolves when the task is executed. When the task is executed, the promise is resolved with the return value of fn(), or rejected with the error thrown by fn(), if any. clear(): Clears all tasks from the scheduler. Returns the scheduler instance. task.cancel() is called for all tasks in the scheduler. startQueue(): Internal method that starts the timer for the next task. processTasks(): Internal callback invoked by the scheduler's setTimeout. Pulls due tasks off the heap and runs each task.fn. Catches per-task exceptions and routes them through onError (or unhandled-rejection if onError is unset) so one failing task doesn't stop the loop. fn is a function that will be executed when the task is scheduled: It will be called with an object containing the following properties: task: The Task instance representing the current task. scheduler: The Scheduler instance. Its return value will be ignored by enqueue(), but it can be used by schedule() to resolve the task's promise. delay can be either: A number representing milliseconds to wait before executing the task. A Date object representing the absolute time when the task should be executed. task is an instance of Task, which can be created by the Scheduler's enqueue() method. It can be used to cancel the task."
     },
     {
-      "id": 138,
+      "id": 142,
       "page": "Scheduler",
       "title": "Description",
       "heading": "Additional exports",
@@ -1119,7 +1151,7 @@
       "text": "Task: A class that extends MicroTask and adds time-related properties: delay: The delay in milliseconds before the task is executed. time: The time in milliseconds (Unix timestamp) when the task is scheduled to run. scheduler: A global instance of Scheduler. It is available as the default export. repeat(fn, delay): A function that creates a repeatable task by scheduling fn to run every delay milliseconds. Returns a function that can be passed to enqueue(). The repeat cycle stops when task.isCanceled is set to true (e.g., via dequeue())."
     },
     {
-      "id": 139,
+      "id": 143,
       "page": "Scheduler",
       "title": "Description",
       "heading": "Usage instructions",
@@ -1127,7 +1159,7 @@
       "text": "To use the Scheduler class, import it into your project and create an instance: import {Scheduler, scheduler, repeat} from 'time-queues/Scheduler.js'; // Use the default global scheduler (preferred) scheduler.enqueue(({task, scheduler}) => { console.log('This task runs after 1 second'); }, 1000); // Schedule a task to run at a specific time const futureDate = new Date(); futureDate.setMinutes(futureDate.getMinutes() + 5); scheduler.enqueue(({task, scheduler}) => { console.log('This task runs 5 minutes from now'); }, futureDate); // Use the promise-based API async function delayedOperation() { console.log('Starting delayed operation'); const task = scheduler.schedule(null, 2000); await task.promise; console.log('Delayed operation completed after 2 seconds'); } // Create a repeating task (runs every 3 seconds after 5 seconds delay) scheduler.enqueue( repeat(({task, scheduler}) => { console.log('This task repeats every 3 seconds'); }, 3000), 5000 ); // Create your own scheduler with custom settings const customScheduler = new Scheduler(false, 10); customScheduler.enqueue(({task, scheduler}) => { console.log('Custom scheduler task'); }, 500); // Control the scheduler customScheduler.pause(); // Pause the scheduler customScheduler.resume(); // Resume the scheduler customScheduler.clear(); // Clear all tasks // Optional: capture exceptions thrown by scheduled tasks customScheduler.onError = (error, task) => { console.error('scheduled task failed', error, task); }; customScheduler.enqueue(() => { throw new Error('boom'); // routed to onError; the loop keeps running }, 100);"
     },
     {
-      "id": 140,
+      "id": 144,
       "page": "Scheduler",
       "title": "Description",
       "heading": "Troubleshooting",
@@ -1135,7 +1167,7 @@
       "text": "Tasks Not Executing: Ensure that the scheduler is not paused. If it is, call resume() to start executing tasks. Tasks Executing Too Early or Too Late: Adjust the tolerance parameter when creating the scheduler to fine-tune the timing precision. High CPU Usage: If you have many repeating tasks, consider using longer intervals or consolidating multiple operations into fewer tasks. Memory Leaks: Ensure that you're properly removing tasks that are no longer needed, especially for repeating tasks that might run indefinitely."
     },
     {
-      "id": 141,
+      "id": 145,
       "page": "Scheduler",
       "title": "Description",
       "heading": "See Also",
@@ -1143,7 +1175,7 @@
       "text": "MicroTaskQueue - Parent class sleep()>) - Simple delay function random-sleep - Randomized delays"
     },
     {
-      "id": 142,
+      "id": 146,
       "page": "Throttler",
       "title": "Description",
       "heading": "Description",
@@ -1151,7 +1183,7 @@
       "text": "Since version 1.1.0. Throttler is a utility class that paces operations based on a key. Despite the name, this is rate-limiting / pacing, not classical \"drop excess\" throttle. Throttler does not execute functions; it exposes wait(key) and the caller decides what to do once awaited. Because there is nothing for Throttler to drop, every call is honored — N rapid calls produce delays roughly 0, throttleTimeout, 2throttleTimeout, …, spacing the work out across time. Use it when you need every operation to run but no faster than throttleTimeout apart per key — outbound API calls under a vendor rate cap, sequential database operations, anything where dropping a request is unacceptable. If you want React/Lodash-style \"fire-leading-edge-only-then-drop\" semantics, wrap your callback with throttle()>) instead."
     },
     {
-      "id": 143,
+      "id": 147,
       "page": "Throttler",
       "title": "Description",
       "heading": "Key features",
@@ -1159,7 +1191,7 @@
       "text": "Key-Based Throttling: Throttle operations based on unique keys. Configurable Timeouts: Set custom throttle intervals and handling for first-time keys. Automatic Cleanup: Periodically removes expired keys to prevent memory leaks. Async Support: Provides promise-based methods for waiting until a key is available."
     },
     {
-      "id": 144,
+      "id": 148,
       "page": "Throttler",
       "title": "Description",
       "heading": "Technical specifications",
@@ -1167,7 +1199,7 @@
       "text": "Throttler is available as a named and default export. const throttler = new Throttler({ throttleTimeout: 1000, neverSeenTimeout: 0, vacuumPeriod: 3000 });"
     },
     {
-      "id": 145,
+      "id": 149,
       "page": "Throttler",
       "title": "Description",
       "heading": "Constructor parameters",
@@ -1175,7 +1207,7 @@
       "text": "options: An optional object containing the following properties: throttleTimeout: The minimum time in milliseconds between operations with the same key. Default is 1000ms (1 second). neverSeenTimeout: The delay in milliseconds for keys that have never been seen before. Default is 0ms (no delay for first-time keys). vacuumPeriod: The interval in milliseconds at which expired keys are removed from memory. Default is throttleTimeout 3."
     },
     {
-      "id": 146,
+      "id": 150,
       "page": "Throttler",
       "title": "Description",
       "heading": "Instance properties",
@@ -1183,7 +1215,7 @@
       "text": "throttleTimeout: The minimum time in milliseconds between operations with the same key. neverSeenTimeout: The delay in milliseconds for keys that have never been seen before. vacuumPeriod: The interval in milliseconds at which expired keys are removed from memory. lastSeen: A Map tracking the next-slot timestamp per key. The stored value is \"when the next call's slot opens,\" not \"when the last call fired\" — calls extend the queue forward by throttleTimeout."
     },
     {
-      "id": 147,
+      "id": 151,
       "page": "Throttler",
       "title": "Description",
       "heading": "Instance getters",
@@ -1191,7 +1223,7 @@
       "text": "isVacuuming: A boolean indicating whether the vacuum process is active."
     },
     {
-      "id": 148,
+      "id": 152,
       "page": "Throttler",
       "title": "Description",
       "heading": "Instance methods",
@@ -1199,7 +1231,7 @@
       "text": "getLastSeen(key): Returns the next-slot timestamp for the key in milliseconds (or 0 if the key has never been seen). Note this is the projected-forward slot time, not the last-fire time. getDelay(key): Reserves the next slot for the key and returns the delay in milliseconds before that slot opens. Each call extends the per-key queue: stored state advances by the returned delay, so the next call for the same key waits at least throttleTimeout past the slot just allocated. wait(key): Returns a promise that resolves when this caller's slot for key opens. Internally calls getDelay(key) and sleeps. Every call is queued; none are dropped. vacuum(): Manually removes expired keys from the last-seen map. startVacuum(): Starts the automatic vacuum process. Returns the throttler instance. stopVacuum(): Stops the automatic vacuum process. Returns the throttler instance."
     },
     {
-      "id": 149,
+      "id": 153,
       "page": "Throttler",
       "title": "Description",
       "heading": "Usage instructions",
@@ -1207,7 +1239,7 @@
       "text": "To use the Throttler class, import it into your project and create an instance: import Throttler from 'time-queues/Throttler.js'; // Create a throttler with default settings const throttler = new Throttler(); // Create a throttler with custom settings const apiThrottler = new Throttler({ throttleTimeout: 2000, // 2 seconds between calls with the same key neverSeenTimeout: 500, // 500ms delay for first-time keys vacuumPeriod: 10000 // Clean up expired keys every 10 seconds }); // Example: Throttling API calls async function fetchUserData(userId) { // Wait until we can make a request for this user ID await apiThrottler.wait(userId); // Now we can make the API call const response = await fetch(https://api.example.com/users/${userId}); return response.json(); } // Example: Checking delay without waiting function canProcessImmediately(resourceId) { const delay = apiThrottler.getDelay(resourceId); return delay === 0; } // Example: Manual control of the vacuum process apiThrottler.stopVacuum(); // Stop automatic cleanup // ... do some operations ... apiThrottler.vacuum(); // Manually clean up expired keys apiThrottler.startVacuum(); // Restart automatic cleanup"
     },
     {
-      "id": 150,
+      "id": 154,
       "page": "Throttler",
       "title": "Description",
       "heading": "Troubleshooting",
@@ -1215,7 +1247,7 @@
       "text": "Memory Usage Growing: If memory usage is increasing over time, ensure that the vacuum process is running (isVacuuming should be true). You might need to decrease the vacuumPeriod to clean up expired keys more frequently. Operations Not Being Throttled: Check that you're using the same key for operations that should be throttled together. Different keys will be throttled independently. First-Time Operations Being Delayed: If you don't want first-time operations to be delayed, ensure that neverSeenTimeout is set to 0. Throttling Too Aggressive: If operations are being throttled too aggressively, decrease the throttleTimeout value to allow more frequent operations."
     },
     {
-      "id": 151,
+      "id": 155,
       "page": "Throttler",
       "title": "Description",
       "heading": "See Also",
@@ -1223,7 +1255,7 @@
       "text": "throttle()>) - Simple function-level throttling LimitedQueue - Queue with concurrency control Scheduler - Time-based scheduling"
     },
     {
-      "id": 152,
+      "id": 156,
       "page": "audit()",
       "title": "Description",
       "heading": "Description",
@@ -1231,7 +1263,7 @@
       "text": "The audit() function is a utility designed to limit the rate at which a specified function can be invoked. It helps in scenarios where excessive calls to a function may lead to performance issues or unintended behavior. When the audited function is called, it starts a timer and arguments are stored. If the audited function is called again before the timer expires, new arguments replace the previous ones. Only after the timer expires will the function be executed with the last arguments passed to it. It is similar to throttle()>), but instead of executing the function on the first call and ignoring subsequent calls, it waits for the specified delay before executing with the last arguments."
     },
     {
-      "id": 153,
+      "id": 157,
       "page": "audit()",
       "title": "Description",
       "heading": "Key features",
@@ -1239,7 +1271,7 @@
       "text": "Rate Limiting: Ensures that a function is executed only once within a specified time interval. Flexible Parameters: Accepts any function and a delay in milliseconds. Closure Support: Maintains the last arguments passed to the function for invocation after the delay."
     },
     {
-      "id": 154,
+      "id": 158,
       "page": "audit()",
       "title": "Description",
       "heading": "Technical specifications",
@@ -1247,7 +1279,7 @@
       "text": "audit is available as a named and default export. const auditedFn = audit(fn, ms); Parameters: fn: The function to be rate-limited. It can have any number of arguments. Its return value will be ignored. ms: The time interval (in milliseconds) within which subsequent calls to the function will be ignored. Return Value: Returns a new function that can be called with any arguments. TypeScript Support: Includes TypeScript self-types for better integration with TypeScript projects."
     },
     {
-      "id": 155,
+      "id": 159,
       "page": "audit()",
       "title": "Description",
       "heading": "Usage Instructions",
@@ -1255,7 +1287,7 @@
       "text": "import audit from 'time-queues/audit.js'; // Example function to be audited const log = message => console.log(message); // Create a rate-limited version of the log function const auditedLog = audit(log, 2000); // Usage auditedLog('First call'); // Ignored, but starts the timer auditedLog('Second call'); // Ignored setTimeout(() => auditedLog('Third call'), 1000); // Executes after 2000ms setTimeout(() => auditedLog('Fourth call'), 3000); // Executes after 2000ms"
     },
     {
-      "id": 156,
+      "id": 160,
       "page": "audit()",
       "title": "Description",
       "heading": "Troubleshooting",
@@ -1263,7 +1295,7 @@
       "text": "Function Not Executing: Ensure that the delay (ms) is set correctly and that the function is not being called too frequently. Arguments Not Passed: The last arguments are retained and passed after the delay; ensure that the function being audited can handle the arguments properly and passed values are not modified."
     },
     {
-      "id": 157,
+      "id": 161,
       "page": "audit()",
       "title": "Description",
       "heading": "See Also",
@@ -1271,7 +1303,7 @@
       "text": "debounce()>) - Similar function for stabilizing input sample()>) - Execute at regular intervals"
     },
     {
-      "id": 158,
+      "id": 162,
       "page": "batch()",
       "title": "Description",
       "heading": "Description",
@@ -1279,7 +1311,7 @@
       "text": "Since version 1.3.0. The batch function runs asynchronous operations in parallel, with a configurable limit on how many operations run simultaneously. It accepts an array of functions, promises, or values and returns a promise that resolves when all operations have completed. This function is modeled after Promise.all() but with controlled parallelism."
     },
     {
-      "id": 159,
+      "id": 163,
       "page": "batch()",
       "title": "Description",
       "heading": "Key features",
@@ -1287,7 +1319,7 @@
       "text": "Executes asynchronous operations with a configurable concurrency limit Handles mixed input types: functions (that return promises), promises, and values Maintains result order corresponding to input order Supports configurable parallelism limit (default is 4) Properly handles errors — rejects immediately if any operation fails"
     },
     {
-      "id": 160,
+      "id": 164,
       "page": "batch()",
       "title": "Description",
       "heading": "Technical specifications",
@@ -1295,7 +1327,7 @@
       "text": "batch is available as a named and default export. import batch from 'time-queues/batch.js';"
     },
     {
-      "id": 161,
+      "id": 165,
       "page": "batch()",
       "title": "Description",
       "heading": "Function signature",
@@ -1303,7 +1335,7 @@
       "text": "batch(fns: ((() => PromiseLike ) | PromiseLike | unknown)[], limit?: number): Promise"
     },
     {
-      "id": 162,
+      "id": 166,
       "page": "batch()",
       "title": "Description",
       "heading": "Parameters",
@@ -1311,7 +1343,7 @@
       "text": "fns: an array of parameterless functions (asynchronous or not), promises, or values limit: how many asynchronous operations to run in parallel (default is 4)"
     },
     {
-      "id": 163,
+      "id": 167,
       "page": "batch()",
       "title": "Description",
       "heading": "Return value",
@@ -1319,7 +1351,7 @@
       "text": "A promise that resolves when all functions have completed to an array of results"
     },
     {
-      "id": 164,
+      "id": 168,
       "page": "batch()",
       "title": "Description",
       "heading": "Usage instructions",
@@ -1327,7 +1359,7 @@
       "text": "import batch from 'time-queues/batch.js'; // Example with functions returning promises const promises = [() => fetch('/api/data1'), () => fetch('/api/data2'), () => fetch('/api/data3')]; batch(promises, 2).then(results => { console.log('All requests completed:', results); }); // Example with mixed types const mixed = [() => Promise.resolve(1), fetch('/api/data'), 'static value', 42]; batch(mixed).then(results => { console.log('Mixed results:', results); // [1, Response, 'static value', 42] });"
     },
     {
-      "id": 165,
+      "id": 169,
       "page": "batch()",
       "title": "Description",
       "heading": "Troubleshooting",
@@ -1335,7 +1367,7 @@
       "text": "All operations fail: If the batch fails, check that all functions return valid promises or values. If a function throws an error, the entire batch will reject. Unexpected results order: The results array maintains the same order as the input array, regardless of completion order. Limit not working: Ensure the limit parameter is a positive integer. Values less than 1 will be set to 1. Memory issues with large arrays: For very large arrays of operations, consider batching them into smaller chunks to avoid memory pressure."
     },
     {
-      "id": 166,
+      "id": 170,
       "page": "batch()",
       "title": "Description",
       "heading": "See Also",
@@ -1343,7 +1375,7 @@
       "text": "LimitedQueue - Queue with concurrency control Scheduler - Time-based task scheduling"
     },
     {
-      "id": 167,
+      "id": 171,
       "page": "debounce()",
       "title": "Description",
       "heading": "Description",
@@ -1351,7 +1383,7 @@
       "text": "The debounce() function is a utility that ensures a function is not called too frequently. It delays the execution of the function until after a specified wait time has elapsed since the last time it was invoked. This is particularly useful in scenarios where a function may be triggered multiple times in quick succession, such as during window resizing or keypress events."
     },
     {
-      "id": 168,
+      "id": 172,
       "page": "debounce()",
       "title": "Description",
       "heading": "Key features",
@@ -1359,7 +1391,7 @@
       "text": "Delay Execution: The function execution is delayed until after the specified time has passed since the last invocation. Single Invocation: Ensures that the function is only called once after the specified delay, even if it is triggered multiple times. Flexible Arguments: Supports passing any number of arguments to the debounced function."
     },
     {
-      "id": 169,
+      "id": 173,
       "page": "debounce()",
       "title": "Description",
       "heading": "Technical specifications",
@@ -1367,7 +1399,7 @@
       "text": "debounce() is available as a named and default export. const debouncedFn = debounce(fn, ms); Parameters: fn: The function to debounce. It can have any number of arguments. Its return value will be ignored. ms: The number of milliseconds to wait before invoking the function. Returns: A new function that, when invoked, will delay the execution of the original function. TypeScript Support: Includes TypeScript self-types for better integration with TypeScript projects."
     },
     {
-      "id": 170,
+      "id": 174,
       "page": "debounce()",
       "title": "Description",
       "heading": "Usage Instructions",
@@ -1375,7 +1407,7 @@
       "text": "To use the debounce() function, import it into your module and wrap the function you want to debounce: import debounce from 'time-queues/debounce.js'; const log = () => console.log('Function executed!'); const debouncedLog = debounce(log, 300); // Call the debounced function multiple times debouncedLog(); debouncedLog(); // Only one \"Function executed!\" will be logged after 300ms."
     },
     {
-      "id": 171,
+      "id": 175,
       "page": "debounce()",
       "title": "Description",
       "heading": "Troubleshooting",
@@ -1383,7 +1415,7 @@
       "text": "Function Not Executing: Ensure that the debounced function is being called correctly and that the wait time (ms) is set appropriately. Performance Issues: If the function is still being called too frequently, consider increasing the delay time."
     },
     {
-      "id": 172,
+      "id": 176,
       "page": "debounce()",
       "title": "Description",
       "heading": "See Also",
@@ -1391,7 +1423,7 @@
       "text": "throttle()>) - Rate limiting function audit()>) - Execute after delay"
     },
     {
-      "id": 173,
+      "id": 177,
       "page": "defer()",
       "title": "Description",
       "heading": "Description",
@@ -1399,7 +1431,7 @@
       "text": "The defer function is a utility that allows you to execute a given function after the current call stack has cleared. This is particularly useful for deferring execution until the browser is idle or for scheduling a function to run at a later time without blocking the main thread."
     },
     {
-      "id": 174,
+      "id": 178,
       "page": "defer()",
       "title": "Description",
       "heading": "Key features",
@@ -1407,7 +1439,7 @@
       "text": "Idle Scheduling: Utilizes requestIdleCallback if available, falling back to setTimeout or setImmediate to ensure compatibility across environments. Non-blocking: Ensures that the function execution does not interfere with the main thread, allowing for smoother user experiences."
     },
     {
-      "id": 175,
+      "id": 179,
       "page": "defer()",
       "title": "Description",
       "heading": "Technical specifications",
@@ -1415,7 +1447,7 @@
       "text": "defer is available as a named and default export. defer(fn);"
     },
     {
-      "id": 176,
+      "id": 180,
       "page": "defer()",
       "title": "Description",
       "heading": "defer(fn)",
@@ -1423,7 +1455,7 @@
       "text": "Parameters: fn: The function to be executed after the current call stack. It will be called with no arguments and its return value will be ignored. Return Value: Returns undefined as the function is executed asynchronously."
     },
     {
-      "id": 177,
+      "id": 181,
       "page": "defer()",
       "title": "Description",
       "heading": "scheduleDefer(fn)",
@@ -1431,7 +1463,7 @@
       "text": "A promise-based version of defer. Schedules a function to be called at the next available time and returns a promise. Parameters: fn: The function to schedule. If null or undefined, the promise resolves with an empty array ([]). Return Value: Returns a Promise that resolves with the return value of fn(), or rejects if fn() throws."
     },
     {
-      "id": 178,
+      "id": 182,
       "page": "defer()",
       "title": "Description",
       "heading": "Usage instructions",
@@ -1439,7 +1471,7 @@
       "text": "To use the defer function, import it into your project and pass the function you want to defer: import defer, {scheduleDefer} from 'time-queues/defer.js'; const log = () => console.log('Function executed!'); defer(log); // Will execute log after the current call stack is cleared // Promise-based version const result = await scheduleDefer(() => 'done'); console.log(result); // 'done'"
     },
     {
-      "id": 179,
+      "id": 183,
       "page": "defer()",
       "title": "Description",
       "heading": "Troubleshooting",
@@ -1447,7 +1479,7 @@
       "text": "Function Not Executing: Ensure that the function passed to defer is defined and can be executed without errors. Compatibility Issues: If requestIdleCallback is not supported, ensure that the fallback methods are functioning as expected."
     },
     {
-      "id": 180,
+      "id": 184,
       "page": "defer()",
       "title": "Description",
       "heading": "See Also",
@@ -1455,7 +1487,7 @@
       "text": "sleep()>) - Promise-based delay IdleQueue - Browser idle queue (uses defer internally)"
     },
     {
-      "id": 181,
+      "id": 185,
       "page": "random-dist",
       "title": "Description",
       "heading": "Description",
@@ -1463,7 +1495,7 @@
       "text": "Since version 1.3.0. The random-dist module provides functions for generating random numbers from various probability distributions. These functions are useful for creating randomized behavior in applications, simulations, and statistical sampling."
     },
     {
-      "id": 182,
+      "id": 186,
       "page": "random-dist",
       "title": "Description",
       "heading": "Key features",
@@ -1471,7 +1503,7 @@
       "text": "Multiple distributions: Support for uniform, normal, exponential, and Pareto distributions Mathematical accuracy: Implementation of standard statistical distribution formulas Flexible parameters: Configurable parameters for each distribution type Pure JavaScript: No external dependencies required"
     },
     {
-      "id": 183,
+      "id": 187,
       "page": "random-dist",
       "title": "Description",
       "heading": "Technical specifications",
@@ -1479,7 +1511,7 @@
       "text": "All functions defined in random-dist are available as named exports. import {uniform, normal, expo, pareto} from 'time-queues/random-dist.js';"
     },
     {
-      "id": 184,
+      "id": 188,
       "page": "random-dist",
       "title": "Description",
       "heading": "Distribution functions",
@@ -1487,7 +1519,7 @@
       "text": "Distribution functions"
     },
     {
-      "id": 185,
+      "id": 189,
       "page": "random-dist",
       "title": "Description",
       "heading": "uniform(min, max)",
@@ -1495,7 +1527,7 @@
       "text": "Generate a random number from a uniform distribution. Parameters: min (number): The minimum value of the distribution max (number): The maximum value of the distribution Returns: A random number from the uniform distribution"
     },
     {
-      "id": 186,
+      "id": 190,
       "page": "random-dist",
       "title": "Description",
       "heading": "normal(mean, stdDev, skewness = 0)",
@@ -1503,7 +1535,7 @@
       "text": "Generate a random number from a normal (Gaussian) distribution. Parameters: mean (number): The mean of the distribution stdDev (number): The standard deviation of the distribution skewness (number, optional): The skewness of the distribution (default is 0) Returns: A random number from the normal distribution"
     },
     {
-      "id": 187,
+      "id": 191,
       "page": "random-dist",
       "title": "Description",
       "heading": "expo(lambda)",
@@ -1511,7 +1543,7 @@
       "text": "Generate a random number from an exponential distribution. Parameters: lambda (number): The rate parameter of the distribution Returns: A random number from the exponential distribution"
     },
     {
-      "id": 188,
+      "id": 192,
       "page": "random-dist",
       "title": "Description",
       "heading": "pareto(min, alpha)",
@@ -1519,7 +1551,7 @@
       "text": "Generate a random number from a Pareto distribution. Parameters: min (number): The minimum value of the distribution alpha (number): The shape parameter of the distribution Returns: A random number from the Pareto distribution"
     },
     {
-      "id": 189,
+      "id": 193,
       "page": "random-dist",
       "title": "Description",
       "heading": "Usage Instructions",
@@ -1527,7 +1559,7 @@
       "text": "To use the random-dist module, import the desired functions and use them to generate random numbers: import {uniform, normal, expo, pareto} from 'time-queues/random-dist.js'; // Generate a uniform random number between 0 and 10 const uniformValue = uniform(0, 10); // Generate a normal random number with mean 50 and standard deviation 10 const normalValue = normal(50, 10); // Generate an exponential random number with rate parameter 2 const expoValue = expo(2); // Generate a Pareto random number with minimum 1 and shape parameter 3 const paretoValue = pareto(1, 3);"
     },
     {
-      "id": 190,
+      "id": 194,
       "page": "random-dist",
       "title": "Description",
       "heading": "Troubleshooting",
@@ -1535,7 +1567,7 @@
       "text": "Invalid parameters: Ensure that distribution parameters are valid (e.g., standard deviation should be positive) Unexpected results: Verify that the correct distribution function is being used for your use case Performance: For high-frequency generation, consider caching distribution parameters or using more efficient algorithms for specific cases"
     },
     {
-      "id": 191,
+      "id": 195,
       "page": "random-dist",
       "title": "Description",
       "heading": "See Also",
@@ -1543,7 +1575,7 @@
       "text": "random-sleep - Randomized delays using these distributions Scheduler - Time-based scheduling"
     },
     {
-      "id": 192,
+      "id": 196,
       "page": "random-sleep",
       "title": "Description",
       "heading": "Description",
@@ -1551,7 +1583,7 @@
       "text": "Since version 1.3.0. The random-sleep module provides functions for creating randomized delays with various probability distributions. These functions are useful for creating more natural timing patterns in applications, simulations, and rate limiting scenarios where uniform delays would be too predictable."
     },
     {
-      "id": 193,
+      "id": 197,
       "page": "random-sleep",
       "title": "Description",
       "heading": "Key features",
@@ -1559,7 +1591,7 @@
       "text": "Multiple distribution support: Create delays based on uniform, normal, exponential, and Pareto distributions Easy integration: Returns functions that can be used directly with existing code Promise-based: All functions return promises that resolve after the random delay Flexible parameters: Configurable parameters for each distribution type"
     },
     {
-      "id": 194,
+      "id": 198,
       "page": "random-sleep",
       "title": "Description",
       "heading": "Technical specifications",
@@ -1567,7 +1599,7 @@
       "text": "All functions defined in random-sleep are available as named exports. randomSleep() is the default export. import { randomUniformSleep, randomNormalSleep, randomExpoSleep, randomParetoSleep, randomSleep } from 'time-queues/random-sleep.js';"
     },
     {
-      "id": 195,
+      "id": 199,
       "page": "random-sleep",
       "title": "Description",
       "heading": "Random sleep functions",
@@ -1575,7 +1607,7 @@
       "text": "Random sleep functions"
     },
     {
-      "id": 196,
+      "id": 200,
       "page": "random-sleep",
       "title": "Description",
       "heading": "randomUniformSleep(min, max)",
@@ -1583,7 +1615,7 @@
       "text": "Creates a function that returns a promise which resolves after a random delay from a uniform distribution. Parameters: min (number): The minimum delay in milliseconds max (number): The maximum delay in milliseconds Returns: A function that returns a Promise resolving after the random delay"
     },
     {
-      "id": 197,
+      "id": 201,
       "page": "random-sleep",
       "title": "Description",
       "heading": "randomNormalSleep(mean, stdDev, skewness = 0)",
@@ -1591,7 +1623,7 @@
       "text": "Creates a function that returns a promise which resolves after a random delay from a normal distribution. Parameters: mean (number): The mean delay in milliseconds stdDev (number): The standard deviation of the delay skewness (number, optional): The skewness of the distribution (default is 0) Returns: A function that returns a Promise resolving after the random delay"
     },
     {
-      "id": 198,
+      "id": 202,
       "page": "random-sleep",
       "title": "Description",
       "heading": "randomExpoSleep(rate, range, base)",
@@ -1599,7 +1631,7 @@
       "text": "Creates a function that returns a promise which resolves after a random delay from an exponential distribution. Parameters: rate (number): The rate parameter of the exponential distribution, e.g., 0.1 means about 10 times per range range (number): The range in milliseconds for rate base (number): The additional delay in milliseconds (default is 0) Returns: A function that returns a Promise resolving after the random delay"
     },
     {
-      "id": 199,
+      "id": 203,
       "page": "random-sleep",
       "title": "Description",
       "heading": "randomParetoSleep(min, ratio)",
@@ -1607,7 +1639,7 @@
       "text": "Creates a function that returns a promise which resolves after a random delay from a Pareto distribution. Parameters: min (number): The minimum delay in milliseconds ratio (number): The ratio that defines the shape parameter of the distribution, e.g., 0.8 means the 80/20 Pareto rule. It should be between 0.5 and 1. Default: 0.8. Returns: A function that returns a Promise resolving after the random delay"
     },
     {
-      "id": 200,
+      "id": 204,
       "page": "random-sleep",
       "title": "Description",
       "heading": "randomSleep(max, min = 0)",
@@ -1615,7 +1647,7 @@
       "text": "Creates a promise that resolves after a random delay from a uniform distribution. Parameters: max (number): The maximum delay in milliseconds min (number, optional): The minimum delay in milliseconds (default is 0) Returns: A Promise resolving after the random delay"
     },
     {
-      "id": 201,
+      "id": 205,
       "page": "random-sleep",
       "title": "Description",
       "heading": "Usage Instructions",
@@ -1623,7 +1655,7 @@
       "text": "To use the random-sleep module, import the desired functions and use them to create randomized delays: import { randomUniformSleep, randomNormalSleep, randomExpoSleep, randomParetoSleep, randomSleep } from 'time-queues/random-sleep.js'; // Create a random uniform sleep function between 1000-3000ms const randomDelay = randomUniformSleep(1000, 3000); await randomDelay(); // Waits 1000-3000ms // Create a random normal sleep function with mean 2000ms and std deviation 500ms const normalDelay = randomNormalSleep(2000, 500); await normalDelay(); // Waits around 2000ms with some variation // Exponential delay 4 times per 5000ms const exponentialDelay = randomExpoSleep(0.25, 5000); await exponentialDelay(); // Waits with exponential distribution // Pareto delay with minimum 1000ms and 80/20 rule const paretoDelay = randomParetoSleep(1000, 0.8); await paretoDelay(); // Waits with Pareto distribution // Use the direct function for simple cases await randomSleep(5000); // Waits 0-5000ms"
     },
     {
-      "id": 202,
+      "id": 206,
       "page": "random-sleep",
       "title": "Description",
       "heading": "Troubleshooting",
@@ -1631,7 +1663,7 @@
       "text": "Unexpected delays: Verify that the distribution parameters are appropriate for your use case Invalid parameters: Ensure that parameters for each distribution are valid (e.g., standard deviation should be positive) Performance: For high-frequency usage, consider caching generated delay functions instead of creating new ones repeatedly Integration issues: Make sure to await the returned promises when using the function-based approaches"
     },
     {
-      "id": 203,
+      "id": 207,
       "page": "random-sleep",
       "title": "Description",
       "heading": "See Also",
@@ -1639,7 +1671,7 @@
       "text": "random-dist - Random number distributions used internally sleep()>) - Simple delay function Scheduler - Time-based scheduling"
     },
     {
-      "id": 204,
+      "id": 208,
       "page": "sample()",
       "title": "Description",
       "heading": "Description",
@@ -1647,7 +1679,7 @@
       "text": "The sample() function is a utility that allows for the execution of a given function (fn) after a specified delay (ms). It ensures that the function is only called once during a specified time interval, regardless of how many times it is triggered. This is particularly useful for scenarios like throttling events. The function retains the last arguments passed to it within the specified time interval and calls the function with those arguments at the end of the interval. It is similar to audit()>), but instead of starting a timer on the first call, it runs intervals constantly. If no calls were made during the interval, the function is not called."
     },
     {
-      "id": 205,
+      "id": 209,
       "page": "sample()",
       "title": "Description",
       "heading": "Key features",
@@ -1655,7 +1687,7 @@
       "text": "Throttling: Prevents the function from being called multiple times in rapid succession. Lightweight: Minimal code footprint, making it easy to integrate into various projects."
     },
     {
-      "id": 206,
+      "id": 210,
       "page": "sample()",
       "title": "Description",
       "heading": "Technical specifications",
@@ -1663,7 +1695,7 @@
       "text": "sample() is available as a named and default export. const sampledFn = sample(fn, ms); Parameters: fn: The function to be sampled. It can have any number of arguments. Its return value will be ignored. ms: The time interval (in milliseconds) within which subsequent calls to the function will be ignored. Return Value: Returns a new function that can be called with any arguments. TypeScript Support: Includes TypeScript self-types for better integration with TypeScript projects."
     },
     {
-      "id": 207,
+      "id": 211,
       "page": "sample()",
       "title": "Description",
       "heading": "Usage Instructions",
@@ -1671,7 +1703,7 @@
       "text": "import sample from 'time-queues/sample.js'; const log = () => console.log('Function executed!'); // Call the sample function with a 1000ms delay const sampledLog = sample(log, 1000); // Trigger the sampled function sampledLog(); // Will execute log after 1000ms delay sampledLog(); // Subsequent calls within 1000ms will be ignored"
     },
     {
-      "id": 208,
+      "id": 212,
       "page": "sample()",
       "title": "Description",
       "heading": "Troubleshooting",
@@ -1679,7 +1711,7 @@
       "text": "Function Not Executing: Ensure that the delay (ms) is set correctly and that the function is being called within the expected timeframe. Arguments Not Passed: The last arguments are retained and passed after the delay; ensure that the function being sampled can handle the arguments properly and passed values are not modified."
     },
     {
-      "id": 209,
+      "id": 213,
       "page": "sample()",
       "title": "Description",
       "heading": "See Also",
@@ -1687,7 +1719,7 @@
       "text": "throttle()>) - Rate limiting function audit()>) - Execute after delay Scheduler - Time-based scheduling"
     },
     {
-      "id": 210,
+      "id": 214,
       "page": "sleep()",
       "title": "Description",
       "heading": "Description",
@@ -1695,7 +1727,7 @@
       "text": "The sleep() function creates a delay for a specified amount of time. It can accept either a number of milliseconds or a Date object, in which case it calculates the time remaining until that date."
     },
     {
-      "id": 211,
+      "id": 215,
       "page": "sleep()",
       "title": "Description",
       "heading": "Key features",
@@ -1703,7 +1735,7 @@
       "text": "Accepts both milliseconds and Date objects as input. Returns a promise that resolves after the specified duration. Ensures non-negative delay times."
     },
     {
-      "id": 212,
+      "id": 216,
       "page": "sleep()",
       "title": "Description",
       "heading": "Technical specifications",
@@ -1711,7 +1743,7 @@
       "text": "sleep is available as a named and default export. await sleep(ms); Input: ms (number | Date) - Duration in milliseconds or a Date object. Output: Returns a Promise that resolves after the delay."
     },
     {
-      "id": 213,
+      "id": 217,
       "page": "sleep()",
       "title": "Description",
       "heading": "Usage Instructions",
@@ -1719,7 +1751,7 @@
       "text": "To use the sleep() function, simply call it with the desired duration: import sleep from 'time-queues/sleep.js'; // Sleep for 2 seconds await sleep(2000); // Sleep until a specific date const date = new Date(Date.now() + 5000); // 5 seconds from now await sleep(date);"
     },
     {
-      "id": 214,
+      "id": 218,
       "page": "sleep()",
       "title": "Description",
       "heading": "Troubleshooting",
@@ -1727,7 +1759,7 @@
       "text": "Invalid Input: Ensure that the input is a valid number of milliseconds or a Date object. Promise Resolution: The function returns a promise that resolves after the specified duration. Ensure that you are using await when calling the function."
     },
     {
-      "id": 215,
+      "id": 219,
       "page": "sleep()",
       "title": "Description",
       "heading": "See Also",
@@ -1735,7 +1767,7 @@
       "text": "Scheduler - Time-based scheduling random-sleep - Randomized delays defer()>) - Execute on next tick"
     },
     {
-      "id": 216,
+      "id": 220,
       "page": "throttle()",
       "title": "Description",
       "heading": "Description",
@@ -1743,7 +1775,7 @@
       "text": "The throttle() function is a utility designed to limit the rate at which a specified function can be invoked. It helps in scenarios where excessive calls to a function may lead to performance issues or unintended behavior. When the throttled function is called, it starts a timer and calls the function. If the throttled function is called again before the timer expires, the call is ignored. It is similar to audit()>), but instead of waiting for the specified delay before executing with the last arguments, it executes the function on the first call and ignores subsequent calls."
     },
     {
-      "id": 217,
+      "id": 221,
       "page": "throttle()",
       "title": "Description",
       "heading": "Key features",
@@ -1751,7 +1783,7 @@
       "text": "Rate Limiting: Ensures that a function is executed only once within a specified time interval. Flexible Parameters: Accepts any function and a delay in milliseconds."
     },
     {
-      "id": 218,
+      "id": 222,
       "page": "throttle()",
       "title": "Description",
       "heading": "Technical specifications",
@@ -1759,7 +1791,7 @@
       "text": "throttle is available as a named and default export. const throttledFn = throttle(fn, ms); Parameters: fn: The function to be rate-limited. It can have any number of arguments. Its return value will be ignored. ms: The time interval (in milliseconds) within which subsequent calls to the function will be ignored. Return Value: Returns a new function that can be called with any arguments. TypeScript Support: Includes TypeScript self-types for better integration with TypeScript projects."
     },
     {
-      "id": 219,
+      "id": 223,
       "page": "throttle()",
       "title": "Description",
       "heading": "Usage Instructions",
@@ -1767,7 +1799,7 @@
       "text": "import throttle from 'time-queues/throttle.js'; // Example function to be throttled const log = message => console.log(message); // Create a rate-limited version of the log function const throttledLog = throttle(log, 2000); // Usage throttledLog('First call'); // Executes throttledLog('Second call'); // Ignored setTimeout(() => throttledLog('Third call'), 1000); // Ignored setTimeout(() => throttledLog('Fourth call'), 3000); // Executes"
     },
     {
-      "id": 220,
+      "id": 224,
       "page": "throttle()",
       "title": "Description",
       "heading": "Troubleshooting",
@@ -1775,7 +1807,7 @@
       "text": "Function Not Executing: Ensure that the delay (ms) is set correctly and that the function is not being called too frequently."
     },
     {
-      "id": 221,
+      "id": 225,
       "page": "throttle()",
       "title": "Description",
       "heading": "See Also",
@@ -1783,7 +1815,7 @@
       "text": "debounce()>) - Delay until input stabilizes Throttler - Key-based rate limiting sample()>) - Execute at regular intervals"
     },
     {
-      "id": 222,
+      "id": 226,
       "page": "waitFor()",
       "title": "Description",
       "heading": "Description",
@@ -1791,7 +1823,7 @@
       "text": "The waitFor() function polls a predicate until it returns a truthy value — a bounded condition poller for code that waits on eventual conditions: a server accepting connections, a file appearing, async state settling. It replaces hand-rolled sleep loops, which are flaky when the sleep is short and slow when it is long."
     },
     {
-      "id": 223,
+      "id": 227,
       "page": "waitFor()",
       "title": "Description",
       "heading": "Key features",
@@ -1799,7 +1831,7 @@
       "text": "Accepts synchronous and asynchronous predicates. Resolves with the first truthy predicate result (the value, not just true). Optional timeout rejects the wait with an Error. Optional AbortSignal rejects the wait with signal.reason. A predicate that throws (or rejects) rejects the wait with that error."
     },
     {
-      "id": 224,
+      "id": 228,
       "page": "waitFor()",
       "title": "Description",
       "heading": "Technical specifications",
@@ -1807,15 +1839,15 @@
       "text": "waitFor is available as a named and default export. const value = await waitFor(predicate, {timeout, interval, signal}); Input: predicate (() => T | Promise ) — the condition to poll. It is called immediately, then every interval milliseconds after the previous check settles. Options (all optional): timeout (number) — reject after this many milliseconds; no timeout when omitted. interval (number) — the polling period in milliseconds. Default: 50. signal (AbortSignal) — reject with signal.reason when aborted. Output: a Promise that resolves with the first truthy predicate result."
     },
     {
-      "id": 225,
+      "id": 229,
       "page": "waitFor()",
       "title": "Description",
       "heading": "Usage Instructions",
       "anchor": "usage-instructions",
-      "text": "import waitFor from 'time-queues/wait-for.js'; // Wait for a server to accept connections, checking twice a second, giving up after 10s await waitFor(() => fetch(url).then(r => r.ok, () => false), {timeout: 10000, interval: 500}); // Wait for async state to settle in a test, tied to the test's abort signal const user = await waitFor(() => store.currentUser, {signal: t.signal}); The caller is responsible for sane option values — the library does not validate them."
+      "text": "import waitFor from 'time-queues/wait-for.js'; // Wait for a server to accept connections, checking twice a second, giving up after 10s await waitFor( () => fetch(url).then( r => r.ok, () => false ), {timeout: 10000, interval: 500} ); // Wait for async state to settle in a test, tied to the test's abort signal const user = await waitFor(() => store.currentUser, {signal: t.signal}); The caller is responsible for sane option values — the library does not validate them."
     },
     {
-      "id": 226,
+      "id": 230,
       "page": "waitFor()",
       "title": "Description",
       "heading": "Troubleshooting",
@@ -1823,7 +1855,7 @@
       "text": "The wait never resolves: the predicate never returns a truthy value — add a timeout or a signal to bound the wait. Distinguishing timeout from abort: a timeout rejects with a plain Error; an abort rejects with signal.reason (an AbortError DOMException by default). Predicate slower than the interval: checks never overlap — the next poll is scheduled only after the previous check settles."
     },
     {
-      "id": 227,
+      "id": 231,
       "page": "waitFor()",
       "title": "Description",
       "heading": "See Also",
@@ -1831,7 +1863,7 @@
       "text": "sleep()>) — promise-based delay Scheduler — time-based scheduling batch()>) — run async ops with concurrency limit"
     },
     {
-      "id": 228,
+      "id": 232,
       "page": "whenDomLoaded()",
       "title": "Description",
       "heading": "Description",
@@ -1839,7 +1871,7 @@
       "text": "The whenDomLoaded() function is a utility that allows you to execute a callback function once the DOM content has fully loaded. This is particularly useful for scripts that need to manipulate the DOM after it is ready."
     },
     {
-      "id": 229,
+      "id": 233,
       "page": "whenDomLoaded()",
       "title": "Description",
       "heading": "Key features",
@@ -1847,7 +1879,7 @@
       "text": "Callback Management: Supports multiple callbacks that can be queued and executed once the DOM is ready. Automatic Handling: Automatically detects if the DOM is already loaded and executes the callbacks immediately if so. Event Listener: Adds an event listener for the DOMContentLoaded event if the DOM is not yet loaded, ensuring callbacks are executed at the right time."
     },
     {
-      "id": 230,
+      "id": 234,
       "page": "whenDomLoaded()",
       "title": "Description",
       "heading": "Technical specifications",
@@ -1855,7 +1887,7 @@
       "text": "whenDomLoaded is available as a named and default export. whenDomLoaded(fn);"
     },
     {
-      "id": 231,
+      "id": 235,
       "page": "whenDomLoaded()",
       "title": "Description",
       "heading": "whenDomLoaded(fn)",
@@ -1863,7 +1895,7 @@
       "text": "Parameters: fn: The callback function to be executed once the DOM is fully loaded. It will be called with no arguments and the return value is ignored. Return Value: Returns undefined."
     },
     {
-      "id": 232,
+      "id": 236,
       "page": "whenDomLoaded()",
       "title": "Description",
       "heading": "scheduleWhenDomLoaded(fn)",
@@ -1871,7 +1903,7 @@
       "text": "A promise-based version of whenDomLoaded. Parameters: fn: The function to schedule. If null or undefined, the promise resolves with undefined. Return Value: Returns a Promise that resolves with the return value of fn(), or rejects if fn() throws."
     },
     {
-      "id": 233,
+      "id": 237,
       "page": "whenDomLoaded()",
       "title": "Description",
       "heading": "remove(fn)",
@@ -1879,7 +1911,7 @@
       "text": "Removes a previously queued function from the waiting list. Parameters: fn: The function to remove. Return Value: Returns true if the function was found and removed, false otherwise."
     },
     {
-      "id": 234,
+      "id": 238,
       "page": "whenDomLoaded()",
       "title": "Description",
       "heading": "Usage instructions",
@@ -1887,7 +1919,7 @@
       "text": "To use the whenDomLoaded() function, import it into your project and pass your callback function as an argument. Here’s an example: import whenDomLoaded, {scheduleWhenDomLoaded, remove} from 'time-queues/when-dom-loaded.js'; whenDomLoaded(() => console.log('DOM content is fully loaded!')); // Promise-based version const result = await scheduleWhenDomLoaded(() => document.title); console.log('Page title:', result); // Remove a queued callback const myCallback = () => console.log('hello'); whenDomLoaded(myCallback); remove(myCallback); // returns true if removed"
     },
     {
-      "id": 235,
+      "id": 239,
       "page": "whenDomLoaded()",
       "title": "Description",
       "heading": "Troubleshooting",
@@ -1895,7 +1927,7 @@
       "text": "Callback Not Executing: Ensure that the whenDomLoaded() function is called before the DOM content is fully loaded. If it's called afterward, the callback will execute immediately. Multiple Callbacks: If multiple callbacks are registered, they will all execute in the order they were added once the DOM is ready. Ensure that the order of execution is as expected."
     },
     {
-      "id": 236,
+      "id": 240,
       "page": "whenDomLoaded()",
       "title": "Description",
       "heading": "See Also",
@@ -1903,7 +1935,7 @@
       "text": "whenLoaded()>) - Similar utility for full page load defer()>) - Execute callbacks in the next tick"
     },
     {
-      "id": 237,
+      "id": 241,
       "page": "whenLoaded()",
       "title": "Description",
       "heading": "Description",
@@ -1911,7 +1943,7 @@
       "text": "The whenLoaded() function is a utility that allows you to execute a callback function once the page is fully loaded (including images, stylesheets, and other resources). It helps manage functions that need to wait for all page resources to be available before executing."
     },
     {
-      "id": 238,
+      "id": 242,
       "page": "whenLoaded()",
       "title": "Description",
       "heading": "Key features",
@@ -1919,7 +1951,7 @@
       "text": "Callback Management: Supports multiple callbacks that can be queued and executed once the page is fully loaded. Automatic Handling: Automatically detects if the page is already loaded and executes the callbacks immediately if so. Event Listener: Adds an event listener for the load event if the page is not yet loaded, ensuring callbacks are executed at the right time."
     },
     {
-      "id": 239,
+      "id": 243,
       "page": "whenLoaded()",
       "title": "Description",
       "heading": "Technical specifications",
@@ -1927,7 +1959,7 @@
       "text": "whenLoaded is available as a named and default export. whenLoaded(fn);"
     },
     {
-      "id": 240,
+      "id": 244,
       "page": "whenLoaded()",
       "title": "Description",
       "heading": "whenLoaded(fn)",
@@ -1935,7 +1967,7 @@
       "text": "Parameters: fn: The callback function to execute once the page is fully loaded (all resources). It will be called with no arguments and its return value is ignored. Return Value: Returns undefined."
     },
     {
-      "id": 241,
+      "id": 245,
       "page": "whenLoaded()",
       "title": "Description",
       "heading": "scheduleWhenLoaded(fn)",
@@ -1943,7 +1975,7 @@
       "text": "A promise-based version of whenLoaded. Parameters: fn: The function to schedule. If null or undefined, the promise resolves with undefined. Return Value: Returns a Promise that resolves with the return value of fn(), or rejects if fn() throws."
     },
     {
-      "id": 242,
+      "id": 246,
       "page": "whenLoaded()",
       "title": "Description",
       "heading": "remove(fn)",
@@ -1951,7 +1983,7 @@
       "text": "Removes a previously queued function from the waiting list. Parameters: fn: The function to remove. Return Value: Returns true if the function was found and removed, false otherwise."
     },
     {
-      "id": 243,
+      "id": 247,
       "page": "whenLoaded()",
       "title": "Description",
       "heading": "Usage instructions",
@@ -1959,7 +1991,7 @@
       "text": "To use the whenLoaded() function, import it into your project and pass your callback function as an argument. Here’s an example: import whenLoaded, {scheduleWhenLoaded, remove} from 'time-queues/when-loaded.js'; whenLoaded(() => console.log('Document is fully loaded!')); // Promise-based version const result = await scheduleWhenLoaded(() => document.title); console.log('Page title:', result); // Remove a queued callback const myCallback = () => console.log('hello'); whenLoaded(myCallback); remove(myCallback); // returns true if removed"
     },
     {
-      "id": 244,
+      "id": 248,
       "page": "whenLoaded()",
       "title": "Description",
       "heading": "Troubleshooting",
@@ -1967,7 +1999,7 @@
       "text": "Callback Not Executing: Ensure that the whenLoaded() function is called before the page is fully loaded. If it's called afterward, the callback will execute immediately. Multiple Callbacks: If multiple callbacks are registered, they will all execute in the order they were added once the page is fully loaded."
     },
     {
-      "id": 245,
+      "id": 249,
       "page": "whenLoaded()",
       "title": "Description",
       "heading": "See Also",
