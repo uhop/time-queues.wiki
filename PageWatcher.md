@@ -82,6 +82,7 @@ A page state can be one of the following strings:
 To use the `PageWatcher` class, import it into your project and create an instance:
 
 ```js
+import {FrameQueue} from 'time-queues/FrameQueue.js';
 import {PageWatcher, pageWatcher, watchStates} from 'time-queues/PageWatcher.js';
 
 // Use the default global watcher (preferred)
@@ -97,6 +98,9 @@ pageWatcher.enqueue((state, previousState, task, queue) => {
   }
 }, true); // Initialize immediately with current state
 
+// The global watcher starts paused
+pageWatcher.resume();
+
 // Or create your own watcher
 const customWatcher = new PageWatcher(true); // Start unpaused
 
@@ -104,6 +108,49 @@ const customWatcher = new PageWatcher(true); // Start unpaused
 const frameQueue = new FrameQueue();
 pageWatcher.enqueue(watchStates(frameQueue, ['active']), true);
 ```
+
+## Web workers
+
+No page lifecycle event reaches a worker, so `currentState` stays `active` there, whatever the state of the page. The following table shows what happens to a worker when its page isn't active:
+
+| Page state                | Dedicated worker        | Shared worker                                      |
+| ------------------------- | ----------------------- | -------------------------------------------------- |
+| Hidden                    | Runs at full speed      | Runs at full speed                                 |
+| Frozen by the browser     | Suspended with the page | Runs                                               |
+| In the back/forward cache | Suspended with the page | Runs while another page that uses it is still open |
+
+These results were measured in Chrome 161, Firefox 162, and WebKitGTK 2.52. Of the three, only Chrome freezes a page outside the back/forward cache.
+
+A suspended worker continues where it stopped, so it needs no code of yours. A hidden page is different: the browser slows down the timers of the page, but not the timers of its workers. That suits work that must go on in the background. To pause a worker's queue while the page is out of sight, send it the state from the page:
+
+```js
+import {pageWatcher} from 'time-queues/PageWatcher.js';
+
+const worker = new Worker(new URL('./worker.js', import.meta.url), {type: 'module'});
+
+pageWatcher.enqueue(state => worker.postMessage({pageState: state}), true);
+pageWatcher.resume();
+```
+
+In `worker.js`, pass the state to the function that `watchStates()` returns:
+
+```js
+import {watchStates} from 'time-queues/PageWatcher.js';
+import scheduler, {repeat} from 'time-queues/Scheduler.js';
+
+const applyState = watchStates(scheduler, ['active', 'passive']);
+
+addEventListener('message', event => {
+  if ('pageState' in event.data) applyState(event.data.pageState);
+});
+
+scheduler.enqueue(
+  repeat(() => console.log('tick'), 1000),
+  1000
+);
+```
+
+With `passive` in the list, the queue keeps running when the page loses focus but stays visible.
 
 # Troubleshooting
 
