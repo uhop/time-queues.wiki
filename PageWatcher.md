@@ -152,6 +152,14 @@ scheduler.enqueue(
 
 With `passive` in the list, the queue keeps running when the page loses focus but stays visible.
 
+In TypeScript, the typings of time-queues 1.5.0 and earlier reject a `Scheduler` here, though the code runs. With those versions, cast it:
+
+```ts
+import type {ListQueue} from 'time-queues/ListQueue.js';
+
+const applyState = watchStates(scheduler as unknown as ListQueue, ['active', 'passive']);
+```
+
 # Troubleshooting
 
 - **Events Not Firing**: Ensure that the watcher is not paused. If it is, call `resume()` to start listening for page lifecycle events.
