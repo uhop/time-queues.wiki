@@ -8,7 +8,7 @@ Hand your tasks to the queue as `s.schedule(...)`-wrapped promises, so fast-chec
 
 ```js
 import test from 'tape-six';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import 'tape-six-fast-check';
 
 import LimitedQueue from 'time-queues/LimitedQueue.js';
